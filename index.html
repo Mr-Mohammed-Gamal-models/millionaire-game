@@ -1,0 +1,3378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#01040a">
+<title>من سيربح المليون؟ — Mr. Mohammed Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Millionaire — show stage look ===== */
+:root{
+  --gold:#e8c15a; --gold-2:#9c7a28; --gold-hi:#fff0bd; --gold-dim:rgba(232,193,90,.45);
+  --navy:#07152c; --navy-2:#0b2450; --ink:#01040a;
+  --amber-1:#ffc247; --amber-2:#f7941e; --amber-3:#d97600;
+  --green-1:#3ad673; --green-2:#0f7d3a;
+  --red-1:#ef4b3c; --red-2:#8e1414;
+  --txt:#eef4ff;
+  --edge-1:#ffffff; --edge-2:#a9c8ff; --edge-3:#5b8fe8;
+  --bq-1:#0d34b4; --bq-2:#001f86; --bq-3:#001670;
+  --ba-1:#5f97fb; --ba-2:#0a48bd; --ba-3:#003cb0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  background:var(--ink); color:var(--txt);
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+}
+button{font-family:inherit;color:inherit}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(58% 22% at 50% 101%, rgba(96,175,255,.50), rgba(26,86,210,.14) 55%, transparent 80%),
+    radial-gradient(120% 62% at 50% 0%, #1540b0 0%, #0c2171 30%, #071449 62%, #03081f 100%);
+}
+#stage .floor{display:none}
+#stage .spot{position:absolute;left:50%;top:0;width:150%;height:100%;transform:translateX(-50%);
+  background:radial-gradient(44% 30% at 50% 36%, rgba(150,195,255,.26), rgba(90,150,255,.09) 50%, transparent 82%);
+  filter:blur(26px);pointer-events:none;animation:breathe 9s ease-in-out infinite}
+#stage .rays{position:absolute;left:50%;top:-16%;width:190%;height:110%;transform:translateX(-50%);
+  background:conic-gradient(from 200deg at 50% 30%,
+    transparent 0 8deg, rgba(120,180,255,.10) 8deg 11deg, transparent 11deg 26deg,
+    rgba(120,180,255,.07) 26deg 29deg, transparent 29deg 44deg,
+    rgba(120,180,255,.10) 44deg 47deg, transparent 47deg 64deg,
+    rgba(120,180,255,.06) 64deg 67deg, transparent 67deg 90deg);
+  filter:blur(18px);opacity:.55;pointer-events:none;animation:sweep 26s linear infinite}
+#stage .vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 88% at 50% 40%, transparent 52%, rgba(0,0,0,.5) 100%)}
+#stage .floor{position:absolute;left:-10%;right:-10%;bottom:-4%;height:30%;
+  background:radial-gradient(50% 100% at 50% 100%, rgba(110,170,255,.34), rgba(30,80,190,.08) 60%, transparent 82%);
+  filter:blur(16px);pointer-events:none}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;
+  background:radial-gradient(circle,#dcecff,rgba(150,200,255,0));opacity:.0;
+  animation:float 12s linear infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.72;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.04)}}
+@keyframes sweep{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes float{0%{opacity:0;transform:translateY(20px) scale(.6)}12%{opacity:.75}88%{opacity:.6}100%{opacity:0;transform:translateY(-140px) scale(1.1)}}
+
+/* ---------- screens ---------- */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:5}
+.screen.on{display:flex}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 12px}
+
+/* ---------- lozenge ---------- */
+.loz{position:relative;padding:1.4px;
+  background:linear-gradient(180deg,var(--edge-1) 0%,var(--edge-2) 38%,var(--edge-3) 100%);
+  clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%);
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
+}
+.loz>.in{clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%);
+  background:linear-gradient(180deg,var(--ba-1) 0%,#2a63d8 34%,var(--ba-3) 100%);
+  display:flex;align-items:center;justify-content:center;height:100%;padding:10px 26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -14px 26px rgba(0,10,60,.35);
+}
+.qloz .in{min-height:118px;background:linear-gradient(180deg,var(--bq-1) 0%,var(--bq-2) 55%,var(--bq-3) 100%);
+  box-shadow:inset 0 1px 0 rgba(200,225,255,.45),inset 0 0 26px rgba(20,90,220,.35)}
+.qtext{font-family:'Barlow Condensed','DejaVu Sans Condensed',sans-serif;font-weight:600;
+  font-size:17.5px;line-height:1.28;letter-spacing:.2px;text-align:center;color:#fff;direction:ltr}
+.blk{display:inline-block;width:34px;height:.78em;margin:0 3px;border-bottom:2px solid rgba(255,255,255,.6);vertical-align:-.06em}
+
+/* ---------- answers ---------- */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;direction:ltr}
+.ans{position:relative;border:0;background:none;padding:0;width:100%;text-align:left;cursor:pointer;
+  transition:transform .12s ease}
+.ans:active{transform:scale(.985)}
+.ans .in{justify-content:flex-start;gap:8px;padding:8px 14px 8px 6px;min-height:64px;direction:ltr}
+.dia{flex:0 0 auto;width:26px;height:26px;margin:0 2px 0 4px;border-radius:3px;
+  background:rgba(2,16,66,.55);
+  border:1.5px solid rgba(245,190,80,.95);display:grid;place-items:center;
+  box-shadow:0 0 8px rgba(245,190,80,.22);transition:.15s}
+.dia b{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#f7c85a;line-height:1}
+.atext{flex:1;font-family:'Barlow Condensed','DejaVu Sans Condensed',sans-serif;font-weight:600;
+  font-size:15px;line-height:1.18;color:#fff;direction:ltr;word-break:break-word;
+  text-shadow:0 1px 2px rgba(0,8,40,.55)}
+.ans.sel .in{background:linear-gradient(180deg,var(--amber-1) 0%,var(--amber-2) 55%,var(--amber-3) 100%);
+  box-shadow:inset 0 0 22px rgba(255,220,150,.35)}
+.ans.sel .atext{color:#1b1000;text-shadow:none}
+.ans.sel .dia{background:#fff6e0;border-color:#fff}
+.ans.sel .dia b{color:#c96f00}
+.ans.ok .in{background:linear-gradient(180deg,var(--green-1) 0%,var(--green-2) 65%,#075527 100%);
+  box-shadow:inset 0 0 22px rgba(180,255,200,.3)}
+.ans.ok .dia{background:#fff}
+.ans.ok .dia b{color:#0f7d3a}
+.ans.bad .in{background:linear-gradient(180deg,var(--red-1) 0%,var(--red-2) 65%,#5c0a06 100%);
+  box-shadow:inset 0 0 22px rgba(255,170,160,.28)}
+.ans.bad .dia{background:#fff}
+.ans.bad .dia b{color:#8e1414}
+.ans.dim{opacity:.22;filter:grayscale(.5)}
+.ans[disabled]{cursor:default}
+.answers.one{grid-template-columns:1fr}
+.answers.one .ans .in{min-height:56px}
+.ans.wide .atext{font-size:13.5px;line-height:1.22}
+#amountBar{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:38;width:min(92vw,420px);opacity:0;pointer-events:none;transition:opacity .18s ease}
+#amountBar.on{opacity:1;animation:bannerIn .45s cubic-bezier(.2,.8,.2,1) both}
+#amountBar .in{min-height:58px;padding:8px 30px;background:linear-gradient(180deg,var(--bq-1) 0%,var(--bq-2) 55%,var(--bq-3) 100%)}
+#amountBar .txt{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:#fff;
+  letter-spacing:.5px;text-align:center;direction:rtl;text-shadow:0 2px 8px rgba(0,10,60,.6)}
+#amountBar .txt small{display:block;font-family:'Cairo',sans-serif;font-size:11px;font-weight:600;color:#bcd6ff;letter-spacing:0;margin-bottom:1px}
+@keyframes bannerIn{from{opacity:0;transform:translateX(-50%) scaleX(.7)}to{opacity:1;transform:translateX(-50%) scaleX(1)}}
+#confirmBar{margin-top:9px;animation:fadein .3s ease both}
+#confirmBar .cq{text-align:center;font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;color:#ffe9a8;margin-bottom:7px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#confirmBar .btn{width:100%}
+.hl{color:#ffe9a8}
+.ans.pulse{animation:pulse .5s ease}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 0}
+.brand{font-size:11px;letter-spacing:.4px;color:#cfe0ff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fixedmute{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:45}
+body.ingame .fixedmute{display:none}
+.iconbtn{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold-dim);background:rgba(6,18,38,.72);color:var(--gold);font-size:15px}
+.iconbtn:active{background:rgba(232,193,90,.18)}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 0}
+.pill{display:flex;align-items:center;gap:6px;border:1px solid var(--gold-dim);border-radius:999px;
+  background:rgba(6,18,38,.6);padding:4px 10px 4px 8px;color:var(--gold);font-family:'Barlow Condensed',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:.3px}
+.pill .cur{font-size:15px;color:#fff}
+.clock{position:relative;width:46px;height:46px;flex:0 0 auto}
+.clock svg{display:block;transform:rotate(-90deg)}
+.clock .num{position:absolute;inset:0;display:grid;place-items:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:#fff}
+.clock.warn .num{color:#ffb3a6}
+.clock.warn{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}}
+.qtag{font-size:10.5px;color:#9db6dd;letter-spacing:.3px}
+
+/* ---------- lifelines ---------- */
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.lifelines{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;
+  padding:4px 0 calc(12px + env(safe-area-inset-bottom))}
+.ll{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;position:relative;
+  border:1.8px solid rgba(190,220,255,.85);background:radial-gradient(circle at 35% 26%,#3f7ff0,#0b2f86 68%,#071c55 100%);
+  color:#eef4ff;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);font-size:11px;font-weight:700}
+.ll svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7}
+.ll.used{opacity:.3;filter:grayscale(1)}
+.ll:active{transform:scale(.95)}
+.ll .x{position:absolute;inset:0;display:none;place-items:center;font-size:26px;color:#ff6b5e}
+.ll.used .x{display:grid}
+
+/* ---------- sheet / reason ---------- */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(112%);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,#0a1d3b 0%,#050e1e 70%,#02070f 100%);
+  border-top:1.5px solid var(--gold);border-radius:16px 16px 0 0;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 50px rgba(0,0,0,.65)}
+#sheet.on{transform:none}
+#sheet .head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#sheet .verdict{font-size:15px;font-weight:800}
+#sheet .verdict.ok{color:#57e08c}
+#sheet .verdict.bad{color:#ff7d6f}
+#sheet .lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold-dim);border-radius:4px;padding:1px 6px}
+#sheet .body{font-size:13.5px;line-height:1.6;color:#e4ecfa;max-height:32vh;overflow:auto;direction:rtl;text-align:right}
+#sheet .body b{color:var(--gold-hi)}
+#sheet .acts{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;border:1.4px solid var(--gold);border-radius:10px;padding:11px 14px;font-size:14.5px;font-weight:800;
+  background:linear-gradient(180deg,#ffd875,#f0a72a 55%,#c97d00);color:#1b1000;
+  box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.btn.ghost{background:rgba(8,20,40,.7);color:var(--gold)}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- ladder drawer ---------- */
+#ladder{position:fixed;top:0;right:0;height:100%;width:min(80vw,330px);z-index:60;
+  transform:translateX(106%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,#12379e,#0b2170 58%,#071449);
+  border-left:1px solid rgba(160,200,255,.55);box-shadow:-24px 0 60px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px 12px}
+#ladder.on{transform:none}
+#ladder .llrow{display:flex;gap:8px;margin:2px 0 10px}
+#ladder .lli{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#cfe2ff;overflow:hidden;
+  border:1.4px solid rgba(160,200,255,.65);background:rgba(4,24,80,.6);position:relative}
+#ladder .lli.used{color:#7d93b5;border-color:rgba(120,150,200,.4);opacity:.7}
+#ladder .lli.used::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:2.5px;
+  background:#e8453a;transform:translate(-50%,-50%) rotate(-45deg)}
+#ladder h3{margin:0 0 8px;font-size:12px;letter-spacing:1.5px;color:var(--gold);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#ladder .rows{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.rung{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:'Barlow Condensed',sans-serif;font-size:15.5px;font-weight:600;color:#dbe8ff;
+  padding:5px 10px;border-radius:4px}
+.rung .amtwrap{display:flex;align-items:center;gap:6px}
+.rung .n{width:22px;color:#9dbcff;font-size:13px;text-align:left}
+.rung.safe .amt{color:var(--gold-hi)}
+.rung.safe .n{color:var(--gold)}
+.rung.past{color:#8ea6d8}
+.rung.cur{background:linear-gradient(90deg,var(--amber-2),var(--amber-1) 45%,var(--amber-2));color:#1b1000;
+  clip-path:polygon(0 50%,13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%);font-weight:800;
+  padding:5px 16px}
+.rung.cur .n{color:#5a3400}
+.rung .tag{font-family:'Cairo',sans-serif;font-size:9px;color:var(--gold);border:1px solid var(--gold-dim);border-radius:3px;padding:0 3px}
+
+/* ---------- audience overlay ---------- */
+#aud{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(1,6,14,.72);backdrop-filter:blur(3px)}
+#aud.on{display:flex}
+#aud .card{width:100%;max-width:330px;border:1.5px solid var(--gold);border-radius:14px;padding:14px;
+  background:linear-gradient(180deg,#0a1f3e,#040c19)}
+#aud h4{margin:0 0 10px;font-size:13px;color:var(--gold);letter-spacing:.5px}
+#aud .bar{display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:8px;direction:ltr}
+#aud .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+#aud .fill{width:100%;background:linear-gradient(180deg,#7fb6ff,#1e5bb8);border-radius:3px 3px 0 0;
+  transition:height .6s cubic-bezier(.2,.9,.2,1);min-height:3px}
+#aud .fill.top{background:linear-gradient(180deg,var(--amber-1),var(--amber-2))}
+#aud .pct{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#cfe0ff}
+#aud .lt{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--gold);font-weight:700}
+
+/* ---------- friend overlay ---------- */
+#friend{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(1,6,14,.72);backdrop-filter:blur(3px)}
+#friend.on{display:flex}
+#friend .card{width:100%;max-width:330px;border:1.5px solid var(--gold);border-radius:14px;padding:16px;
+  background:linear-gradient(180deg,#0a1f3e,#040c19);direction:rtl;text-align:right}
+#friend .who{font-size:12px;color:var(--gold);margin-bottom:6px}
+#friend .msg{font-size:14px;line-height:1.65;color:#e6eefb}
+#friend .ring{margin-bottom:8px;display:flex}
+#friend .ansline{margin-top:8px;direction:ltr;text-align:left;font-family:'Barlow Condensed',sans-serif;
+  font-size:17px;font-weight:700;color:#ffe9a8;background:rgba(232,193,90,.10);
+  border:1px solid rgba(232,193,90,.4);border-radius:8px;padding:8px 10px}
+
+/* ---------- start screen ---------- */
+#start{justify-content:center;align-items:center;text-align:center;padding:24px 16px}
+#start .ring{position:relative;width:min(74vw,286px);height:min(74vw,286px);display:grid;place-items:center;margin-bottom:6px}
+#start .ring::before{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid rgba(232,193,90,.55);
+  box-shadow:0 0 60px rgba(232,193,90,.18),inset 0 0 60px rgba(90,150,255,.18)}
+#start .ring::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(232,193,90,.22)}
+#start .ttl{position:relative;z-index:2;font-weight:900;font-size:min(9.4vw,36px);line-height:1.18;
+  background:linear-gradient(180deg,#fff6d2,#f2c94c 42%,#c8931f 78%,#8d6512);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 18px rgba(240,190,60,.25)}
+#start .ttl small{display:block;font-size:.42em;letter-spacing:3px;color:#e9d9a5;
+  -webkit-text-fill-color:#e9d9a5;margin-top:8px;font-weight:700}
+#start .who{margin-top:2px;font-size:15px;color:#fff;font-weight:700;letter-spacing:.3px}
+#start .sub{margin-top:6px;font-size:12px;color:#a9c0e0;line-height:1.9}
+#start .play{margin-top:20px;width:min(78vw,300px);padding:15px;border-radius:12px;border:1.6px solid #ffe6a1;
+  background:linear-gradient(180deg,#ffe08a,#f3ab22 55%,#c47c00);color:#1b1000;font-size:18px;font-weight:900;
+  letter-spacing:.5px;box-shadow:0 10px 30px rgba(240,170,30,.35)}
+#start .play:active{transform:translateY(1px)}
+#start .fine{margin-top:12px;font-size:10.5px;color:#7f96b8;max-width:290px;line-height:1.7}
+#start .snd{margin-top:10px;font-size:11.5px;color:#b9cdea}
+
+/* ---------- end screen ---------- */
+#end{justify-content:center;align-items:center;padding:20px 16px;overflow:auto}
+.cheque{width:100%;max-width:350px;border-radius:10px;padding:16px 16px 14px;position:relative;
+  background:linear-gradient(160deg,#fdf6e3,#f3e6c8 60%,#e8d7ae);
+  border:2px solid #c9a44a;box-shadow:0 20px 50px rgba(0,0,0,.6);
+  color:#1d2a44;direction:ltr;text-align:left;overflow:hidden}
+.cheque::after{content:"";position:absolute;inset:5px;border:1px solid rgba(180,140,60,.5);border-radius:6px;pointer-events:none}
+.cheque .top{display:flex;justify-content:space-between;align-items:center;font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:2px;font-size:11px;color:#8a6a24}
+.cheque .amt{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:800;color:#12224a;margin:10px 0 0;line-height:1}
+.cheque .words{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#4a5a78;margin-top:2px}
+.cheque .pay{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-bottom:1px solid rgba(120,100,60,.45);padding-bottom:4px;
+  font-size:12px;color:#2a3a58}
+.cheque .sig{margin-top:16px;text-align:right;font-size:11px;color:#6a5a34}
+.cheque .sig b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:16px;color:#1d2a44;border-bottom:1px solid rgba(120,100,60,.5);padding-bottom:2px}
+.cheque .seal{position:absolute;right:14px;top:44px;width:64px;height:64px;border-radius:50%;
+  border:2px solid rgba(180,60,50,.45);color:rgba(170,50,40,.65);display:grid;place-items:center;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:1px;line-height:1.2;transform:rotate(-12deg)}
+#end .res{color:#cfe0ff;font-size:13px;margin:14px 0 0;text-align:center;line-height:1.8}
+#end .res b{color:var(--gold-hi)}
+#end .acts{display:flex;gap:8px;margin-top:14px;width:100%;max-width:350px}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;display:none}
+
+/* ---------- misc ---------- */
+.fadein{animation:fadein .45s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-height:700px){
+  .qloz .in{min-height:88px}
+  .qtext{font-size:15.5px}
+  .ans .in{min-height:52px}
+  .ll{width:48px;height:48px}
+}
+
+</style>
+</head>
+<body>
+  <button class="iconbtn fixedmute" id="muteBtn2" aria-label="الصوت" aria-pressed="false">
+    <svg id="icSnd2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>
+    </svg>
+  </button>
+
+<div id="stage" aria-hidden="true">
+  <div class="rays"></div>
+  <div class="spot"></div>
+  <div class="vig"></div>
+  <div class="floor"></div>
+  <div id="motes"></div>
+</div>
+
+<!-- ============ START ============ -->
+<section class="screen on" id="start">
+  <div class="ring">
+    <div class="ttl">من سيربح<br>المليون؟<small>WHO WANTS TO BE A MILLIONAIRE</small></div>
+  </div>
+  <div class="who">Mr. Mohammed Gamal</div>
+  <div class="sub">١٥ سؤال، ٦٠ ثانية للسؤال، ٣ وسائل مساعدة<br>أسئلة من نماذج الصف الثالث الإعدادي</div>
+  <button class="play" id="playBtn">ابدأ اللعب</button>
+  <div class="snd" id="sndHint">الصوت شغّال · زرار الصوت فوق</div>
+  <div class="fine">الموسيقى والمؤثرات من جوه اللعبة نفسها. الصوت يبدأ لما تدوس «ابدأ اللعب».</div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="screen" id="game">
+  <div class="top">
+    <div class="brand">Mr. Mohammed Gamal</div>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn" id="muteBtn" aria-label="الصوت" aria-pressed="false">
+        <svg id="icSnd" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>
+        </svg>
+      </button>
+      <button class="iconbtn" id="ladderBtn" aria-label="سلّم الجوايز">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="clock" id="clock">
+      <svg width="46" height="46" viewBox="0 0 46 46">
+        <circle cx="23" cy="23" r="20" stroke="rgba(232,193,90,.22)" stroke-width="3" fill="none"/>
+        <circle id="clockArc" cx="23" cy="23" r="20" stroke="#e8c15a" stroke-width="3" fill="none"
+                stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="0"/>
+      </svg>
+      <span class="num" id="clockNum">60</span>
+    </div>
+    <div class="pill" style="margin-right:auto;margin-left:auto"><span class="qtag" id="qtag">سؤال ١ من ١٥</span></div>
+    <div class="pill"><span style="font-size:11px;color:#9db6dd">الجائزة</span><span class="cur" id="curPrize">100</span></div>
+  </div>
+
+  <div class="wrap" style="margin-top:6px;display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="mid">
+    <div class="loz qloz">
+      <div class="in"><div class="qtext" id="qtext" dir="ltr">…</div></div>
+    </div>
+    <div id="amountBar" aria-live="polite"><div class="loz"><span class="in"><span class="txt" id="amountTxt"></span></span></div></div>
+    <div class="answers" id="answers">
+      <button class="loz ans" data-i="0"><span class="in"><span class="dia"><b>A</b></span><span class="atext"></span></span></button>
+      <button class="loz ans" data-i="1"><span class="in"><span class="dia"><b>B</b></span><span class="atext"></span></span></button>
+      <button class="loz ans" data-i="2"><span class="in"><span class="dia"><b>C</b></span><span class="atext"></span></span></button>
+      <button class="loz ans" data-i="3"><span class="in"><span class="dia"><b>D</b></span><span class="atext"></span></span></button>
+    </div>
+    <div id="confirmBar" style="display:none"><div class="cq">هل ده جوابك النهائي؟</div><button class="btn" id="confirmBtn">أيوه، نهائي</button></div>
+    </div>
+    <div class="lifelines">
+      <button class="ll" id="ll5050" aria-label="50:50"><span>50:50</span><span class="x">×</span></button>
+      <button class="ll" id="llAud" aria-label="اسأل الجمهور">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.7-4.6 5.5-4.6S14 16 14.6 19"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.6 14.6c2.3.2 3.9 1.6 4.4 4"/></svg>
+        <span class="x">×</span>
+      </button>
+      <button class="ll" id="llPhone" aria-label="اتصل بصديق">
+        <svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.4 3.6-2 1.4a11 11 0 0 0 5.6 5.6l1.4-2 3.6 1.4v3c0 1.1-.9 2-2 2C10.6 18.5 5.5 13.4 5.5 5.5c0-1.1.9-2 2-2z"/></svg>
+        <span class="x">×</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ END ============ -->
+<section class="screen" id="end">
+  <div class="cheque" id="cheque">
+    <div class="top"><span>Mr. Mohammed Gamal</span><span>CHEQUE</span></div>
+    <div class="amt" id="chqAmt">1,000,000</div>
+    <div class="words" id="chqWords">one million Egyptian pounds</div>
+    <div class="pay"><span>PAY TO: <b id="chqWho">بطل اللعبة</b></span><span>EGP</span></div>
+    <div class="sig"><b>M. Gamal</b>AUTHORISED SIGNATURE</div>
+    <div class="seal">WHO WANTS TO BE A MILLIONAIRE</div>
+  </div>
+  <div class="res" id="endRes"></div>
+  <div class="acts">
+    <button class="btn" id="againBtn">العب تاني</button>
+    <button class="btn ghost" id="homeBtn">الرئيسية</button>
+  </div>
+</section>
+
+<!-- ============ REASON SHEET ============ -->
+<div id="sheet" role="dialog" aria-modal="false">
+  <div class="head">
+    <span class="verdict" id="verdict">إجابة صح</span>
+    <span class="lbl">ليه؟</span>
+  </div>
+  <div class="body" id="reason"></div>
+  <div class="acts"><button class="btn" id="nextBtn">السؤال اللي بعده</button></div>
+</div>
+
+<!-- ============ LADDER ============ -->
+<aside id="ladder" aria-label="سلّم الجوايز">
+  <h3><span>سلّم الجوايز</span><button class="iconbtn" id="ladderClose" aria-label="اقفل" style="width:28px;height:28px">✕</button></h3>
+  <div class="llrow" id="llRow"></div>
+  <div class="rows" id="ladderRows"></div>
+</aside>
+
+<!-- ============ AUDIENCE ============ -->
+<div id="aud" role="dialog" aria-modal="true">
+  <div class="card">
+    <h4>رأي الجمهور</h4>
+    <div class="bar" id="audBar"></div>
+    <div class="acts"><button class="btn" id="audClose">تمام</button></div>
+  </div>
+</div>
+
+<!-- ============ FRIEND ============ -->
+<div id="friend" role="dialog" aria-modal="true">
+  <div class="card">
+    <div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c15a" stroke-width="1.7"><path d="M6.5 3.5h3l1.4 3.6-2 1.4a11 11 0 0 0 5.6 5.6l1.4-2 3.6 1.4v3c0 1.1-.9 2-2 2C10.6 18.5 5.5 13.4 5.5 5.5c0-1.1.9-2 2-2z"/></svg></div>
+    <div class="who" id="friendWho">صاحبك على التليفون</div>
+    <div class="msg" id="friendMsg"></div>
+    <div class="acts"><button class="btn" id="friendClose">تمام</button></div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confetti" width="390" height="844"></canvas>
+
+<script>
+window.QUESTIONS = [
+{
+"k": "mcq",
+"t": "Reading books is .......... because it helps you gain knowledge and understand different cultures.",
+"o": [
+"dangerous",
+"boring",
+"useful",
+"brave"
+],
+"a": 2,
+"x": "كلمة useful (مفيد) هي الوحيدة اللي تناسب السبب اللي في الجملة: إن القراءة بتفيدك في المعرفة وفهم الثقافات. dangerous خطير، boring ممل، brave شجاع — كلها مش معنى الإفادة.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "A .......... is a series of steps or actions taken to achieve something.",
+"o": [
+"process",
+"message",
+"gesture",
+"conflict"
+],
+"a": 0,
+"x": "process = عملية أو سلسلة خطوات للوصول لحاجة. message رسالة، gesture إيماءة، conflict صراع — ولا واحدة معناها خطوات.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To turn the adjective \"careful\" into an adverb, we add the suffix ..........",
+"o": [
+"-ly",
+"-ing",
+"-ion",
+"-ness"
+],
+"a": 0,
+"x": "لتحويل الصفة careful لظرف بنضيف -ly فيبقى carefully. اللواحق -ing و -ion و -ness مش بتعمل ظرف.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The synonym of \"kind\" is ..........",
+"o": [
+"cruel",
+"unkind",
+"bad",
+"friendly"
+],
+"a": 3,
+"x": "friendly (ودود) قريبة في المعنى من kind (طيب). cruel قاسي، unkind غير طيب، bad سيئ — دول كلهم أضداد kind.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the prefix .......... to give the opposite of \"patient\".",
+"o": [
+"in-",
+"il-",
+"im-",
+"un-"
+],
+"a": 2,
+"x": "impatient هي الصح: البادئة im- هي اللي بتتجمع مع patient. in- و il- و un- مش بتتستخدم مع الكلمة دي.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "He was very delighted after the match. The antonym of delighted is .......... .",
+"o": [
+"happy",
+"depressed",
+"glad",
+"tired"
+],
+"a": 1,
+"x": "delighted معناها مبسوط جدًا، فعكسها depressed (مكتئب). happy و glad مرادفات ليها، و tired معناها تعبان وده مش عكسها.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the suffix \" .......... \" to make an adjective from interest.",
+"o": [
+"-ed",
+"-al",
+"-er",
+"-ment"
+],
+"a": 0,
+"x": "بنضيف -ed على interest لتصبح صفة: interested. اللواحق -al و -ment و -er مش بتعمل الصفة دي.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "She felt .......... when she passed the exam.",
+"o": [
+"happy",
+"curious",
+"weak",
+"disappointed"
+],
+"a": 0,
+"x": "بعد «passed the exam» (نجحت في الامتحان) الإحساس الطبيعي happy. disappointed محبط، weak ضعيف، curious فضولي.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Hassan decided to .......... responsibility for his family.",
+"o": [
+"make",
+"do",
+"take",
+"write"
+],
+"a": 2,
+"x": "التعبير الثابت هو take responsibility for (يتحمل مسؤولية)، مش make ولا do ولا write.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means bravery to do something new or scary.",
+"o": [
+"Ambition",
+"Courage",
+"Symbol",
+"Honesty"
+],
+"a": 1,
+"x": "Courage هي الشجاعة اللي بتخليك تقدم على حاجة جديدة أو مخيفة. ambition طموح، symbol رمز، honesty صدق.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Because of life stress, everyone seems frustrated. The synonym of the word \"frustrated\" is .......... .",
+"o": [
+"comfortable",
+"relaxed",
+"upset",
+"cooperative"
+],
+"a": 2,
+"x": "frustrated معناها محبط أو متضايق، يعني upset. comfortable و relaxed و cooperative كلها معاني إيجابية أو مختلفة.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the prefix \" .......... \" to give the opposite of \"abled\".",
+"o": [
+"im-",
+"in-",
+"ir-",
+"dis-"
+],
+"a": 3,
+"x": "الكلمة الصح هي disabled، وبادئتها dis-. البادئات im- و in- و ir- مش بتتجمع مع abled.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Modern .......... improves our daily lives greatly.",
+"o": [
+"emotion",
+"technology",
+"invitations",
+"reactions"
+],
+"a": 1,
+"x": "الجملة عن التكنولوجيا الحديثة اللي بتحسّن حياتنا: technology هي اللي تناسب modern.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "These beliefs .......... my character and help me know what's right.",
+"o": [
+"share",
+"shape",
+"chop",
+"shade"
+],
+"a": 1,
+"x": "shape = يشكّل. الجملة بتقول إن المعتقدات دي بتشكّل شخصيتي، فالمعنى مش share ولا chop ولا shade.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The ability to understand and share someone else's feelings is defined as .......... .",
+"o": [
+"safety",
+"curiosity",
+"empathy",
+"imagination"
+],
+"a": 2,
+"x": "empathy هي القدرة على إنك تفهم وتحس بمشاعر غيرك.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "A journalist needs to be .......... to look for new news.",
+"o": [
+"kind",
+"curious",
+"lazy",
+"indifferent"
+],
+"a": 1,
+"x": "الصحفي لازم يكون curious (فضولي) عشان يدور على أخبار جديدة. lazy كسول، indifferent غير مهتم — عكس المطلوب.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Many people think robots and .......... intelligence (AI) are the same.",
+"o": [
+"agriculture",
+"global",
+"natural",
+"artificial"
+],
+"a": 3,
+"x": "artificial intelligence هي الذكاء الاصطناعي، فالكلمة المطلوبة artificial.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the .......... \"in\" to the word \"appropriate\" to change it to the antonym.",
+"o": [
+"prefix",
+"prep",
+"adj",
+"suffix"
+],
+"a": 0,
+"x": "in- بادئة (prefix) بتتحط قبل الكلمة فتقلب معناها، مش لاحقة suffix.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means the problem in a story.",
+"o": [
+"Control",
+"Confidence",
+"Conflict",
+"Conversation"
+],
+"a": 2,
+"x": "conflict هو الصراع أو المشكلة الأساسية في القصة.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To solve a problem, we should think of better ..........",
+"o": [
+"screens",
+"solutions",
+"cars",
+"problems"
+],
+"a": 1,
+"x": "عشان تحل مشكلة لازم تفكر في حلول أحسن: solutions. screens و cars و problems مش معناهم الحل.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the suffix .......... to make the adjective of \"understand\".",
+"o": [
+"-ing",
+"-ed",
+"-ful",
+"-ness"
+],
+"a": 0,
+"x": "الصفة اللي جاية من understand هي understanding، وبنعملها بلاحقة -ing. -ed و -ful و -ness مش بيعملوا الصفة دي.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Teachers are always supportive and .......... when students need advice.",
+"o": [
+"rude",
+"careless",
+"helpful",
+"selfish"
+],
+"a": 2,
+"x": "المدرسين داعمين وبيساعدوا الطلبة: helpful. rude وقح، careless مهمل، selfish أناني — كلهم عكس الجو.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "A good .......... inspires people to work together to achieve a common goal.",
+"o": [
+"follower",
+"leader",
+"stranger",
+"tourist"
+],
+"a": 1,
+"x": "القائد (leader) هو اللي بيلهم الناس يشتغلوا مع بعض على هدف مشترك. follower تابع، stranger غريب.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Good food, exercise and sleep are important for healthy .......... of the body.",
+"o": [
+"growth",
+"noise",
+"mistake",
+"damage"
+],
+"a": 0,
+"x": "الأكل الصحي والرياضة والنوم مهمين لنمو الجسم: growth.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Too much work makes people feel ...........",
+"o": [
+"stressed",
+"free",
+"relaxed",
+"curious"
+],
+"a": 0,
+"x": "الشغل الكتير بيخلي الناس متوترة: stressed. free و relaxed عكس المعنى.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "\".......... \" means to build a relationship again after distance.",
+"o": [
+"Silence",
+"Reconnect",
+"Distraction",
+"Gesture"
+],
+"a": 1,
+"x": "reconnect يعني تبني العلاقة تاني بعد ما بعدتوا عن بعض.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the suffix \".......... \" to get the adverb of \"kind\".",
+"o": [
+"-er",
+"-ing",
+"-ly",
+"-ness"
+],
+"a": 2,
+"x": "الظرف اللي جاي من kind هو kindly، وبنعمله بلاحقة -ly.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "I .......... a plan to organize my time.",
+"o": [
+"did",
+"looked",
+"reached",
+"made"
+],
+"a": 3,
+"x": "التعبير الثابت هو make a plan (يعمل خطة)، مش did ولا looked ولا reached.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "\"We need a practical solution to solve the problem.\" The synonym of the word \"practical\" is \".......... \".",
+"o": [
+"effective",
+"bad",
+"crazy",
+"sad"
+],
+"a": 0,
+"x": "practical يعني عملي ومفيد، يعني effective. bad و crazy و sad مش معناهم كده.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The storm was very .......... and destroyed many houses.",
+"o": [
+"powerful",
+"small",
+"weak",
+"quiet"
+],
+"a": 0,
+"x": "العاصفة اللي دمرت بيوت لازم تكون قوية: powerful. weak و quiet عكس المعنى.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the suffix \".......... \" to the word \"beauty\" to turn it into an adjective.",
+"o": [
+"-ion",
+"-ly",
+"-ful",
+"-al"
+],
+"a": 2,
+"x": "الصفة اللي جاية من beauty هي beautiful، وبنعملها بلاحقة -ful.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The opposite of the word \"complex\" is \".......... \".",
+"o": [
+"simple",
+"complicated",
+"mistake",
+"real"
+],
+"a": 0,
+"x": "عكس complex (معقد) هو simple (بسيط).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means guiding people, solving problems and working for common good.",
+"o": [
+"Leadership",
+"Friendship",
+"Relationship",
+"Partnership"
+],
+"a": 0,
+"x": "Leadership هي القيادة: توجيه الناس وحل المشاكل والشغل لصالح الجميع.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the suffix \".......... \" to make the adjective from \"understand\".",
+"o": [
+"-ing",
+"-ed",
+"-ful",
+"-ness"
+],
+"a": 0,
+"x": "الصفة من understand هي understanding، بلاحقة -ing.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "He is very .......... He can't lift the heavy weight.",
+"o": [
+"weak",
+"lazy",
+"smart",
+"active"
+],
+"a": 0,
+"x": "مش قادر يشيل الوزن التقيل، يعني ضعيف: weak.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The antonym of the word \"interesting\" is \".......... \".",
+"o": [
+"enjoyable",
+"boring",
+"exciting",
+"wonderful"
+],
+"a": 1,
+"x": "عكس interesting (ممتع) هو boring (ممل). enjoyable و exciting و wonderful كلهم مرادفات.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means the ability to understand and share someone else's feelings.",
+"o": [
+"Creation",
+"Empathy",
+"Hesitation",
+"Evil"
+],
+"a": 1,
+"x": "Empathy هي القدرة على فهم ومشاركة مشاعر الآخرين.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We should show .......... to teachers, parents, and everyone in society.",
+"o": [
+"respect",
+"fear",
+"noise",
+"hatred"
+],
+"a": 0,
+"x": "بنقدم الاحترام (respect) للمدرسين والوالدين وكل الناس.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The process of learning about yourself is called self- .......... .",
+"o": [
+"identity",
+"challenge",
+"discovery",
+"value"
+],
+"a": 2,
+"x": "self-discovery هي إنك تتعرف على نفسك وتكتشفها، وجاية من discovery (اكتشاف).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "This is a fictional story. The word \"fictional\" is synonymous to the word .......... .",
+"o": [
+"imaginary",
+"true",
+"real",
+"comic"
+],
+"a": 0,
+"x": "fictional يعني خيالي، يعني imaginary، عكس true و real.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... are the things that make you unable to focus.",
+"o": [
+"Limits",
+"Activities",
+"Experts",
+"Distractions"
+],
+"a": 3,
+"x": "distractions هي المشتتات اللي بتمنعك تركز.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The prefix \".......... \" is added to the word \"understanding\" to give its opposite.",
+"o": [
+"il-",
+"un-",
+"mis-",
+"dis-"
+],
+"a": 2,
+"x": "misunderstanding: البادئة mis- معناها خطأ، وهي اللي بتتجمع مع understanding.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The word \"boring\" is the opposite of the word \".......... \" .",
+"o": [
+"interesting",
+"difficult",
+"modern",
+"complex"
+],
+"a": 0,
+"x": "boring (ممل) عكسها interesting (ممتع).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To form the antonym of \"balance\" we add the prefix ..........",
+"o": [
+"dis-",
+"ir-",
+"im-",
+"in-"
+],
+"a": 2,
+"x": "imbalance هي عكس balance، والبادئة اللي بتتعمل بيها هي im-.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "\"Confused\" gives the same meaning as ..........",
+"o": [
+"fixed",
+"mixed",
+"confident",
+"puzzled"
+],
+"a": 3,
+"x": "confused يعني محتار أو مشوش، يعني puzzled. confident واثق، عكس المعنى.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "A .......... is a strong relation between people.",
+"o": [
+"bond",
+"band",
+"bend",
+"bone"
+],
+"a": 0,
+"x": "bond هي الرابطة القوية بين الناس. band فرقة، bend لفة، bone عظمة.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "These beliefs .......... my character and show me what's right.",
+"o": [
+"shade",
+"share",
+"shape",
+"shop"
+],
+"a": 2,
+"x": "shape = يشكّل. الجملة بتقول إن المعتقدات دي بتشكّل شخصيتي.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "This sentence doesn't .......... sense.",
+"o": [
+"do",
+"make",
+"work",
+"sit"
+],
+"a": 1,
+"x": "التعبير الثابت هو make sense (منطقي/مفهوم).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The words \"stressed\" and \"relaxed\" are ..........",
+"o": [
+"adverbs",
+"nouns",
+"synonyms",
+"antonyms"
+],
+"a": 3,
+"x": "stressed و relaxed عكس بعض في المعنى، يعني antonyms.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Some robots are very simple, other robots are more advanced. The word \"advanced\" means ..........",
+"o": [
+"lazy",
+"developed",
+"silly",
+"ancient"
+],
+"a": 1,
+"x": "advanced يعني متقدم ومتطور، يعني developed. ancient قديم وده عكس المعنى.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means learning more about who you are.",
+"o": [
+"Self-discovery",
+"Curiosity",
+"Resilience",
+"Popularity"
+],
+"a": 0,
+"x": "Self-discovery هي إنك تتعلم أكتر عن نفسك وتعرف مين إنت.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Have you ever .......... a misunderstanding with someone?",
+"o": [
+"had",
+"met",
+"done",
+"built"
+],
+"a": 0,
+"x": "التعبير الثابت هو have a misunderstanding (يحصل سوء فهم بينك وبين حد).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To turn the adjective \"critical\" into an adverb we add the suffix ..........",
+"o": [
+"-ily",
+"-ing",
+"-ly",
+"-ion"
+],
+"a": 2,
+"x": "الظرف اللي جاي من critical هو critically، وبنعمله بلاحقة -ly.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "A robot is a machine that can move and .......... tasks.",
+"o": [
+"do",
+"carry",
+"make",
+"read"
+],
+"a": 0,
+"x": "التعبير الثابت هو do tasks (ينفذ مهام)، مش carry ولا make ولا read.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the .......... \"in\" to \"appropriate\" to change it to the antonym.",
+"o": [
+"adjective",
+"preposition",
+"prefix",
+"suffix"
+],
+"a": 2,
+"x": "in- بادئة (prefix) بتتحط قبل الكلمة فتقلب معناها، مش لاحقة suffix.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Artificial Intelligence is used in many areas to help doctors find .......... quickly.",
+"o": [
+"games",
+"diseases",
+"clothes",
+"sports"
+],
+"a": 1,
+"x": "الذكاء الاصطناعي بيساعد الدكاترة يكتشفوا الأمراض بسرعة: diseases.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Students should keep a healthy .......... between studying, exercise, and rest.",
+"o": [
+"fear",
+"problem",
+"mistake",
+"balance"
+],
+"a": 3,
+"x": "لازم يبقى فيه توازن بين المذاكرة والرياضة والراحة: balance.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The word \"attractive\" is the synonym of ..........",
+"o": [
+"ugly",
+"beautiful",
+"dirty",
+"noisy"
+],
+"a": 1,
+"x": "attractive يعني جذاب أو جميل، يعني beautiful. ugly قبيح وده عكسها.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "When he nodded, we knew that he .......... .",
+"o": [
+"refused",
+"agreed",
+"disagreed",
+"failed"
+],
+"a": 1,
+"x": "لما وافق بإيماءة رأسه (nodded) يبقى agreed. refused رفض، disagreed اختلف.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The strong connection between people is called .......... .",
+"o": [
+"border",
+"bond",
+"conflict",
+"distance"
+],
+"a": 1,
+"x": "bond هي الرابطة القوية بين الناس. border حدود، conflict صراع، distance مسافة.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "\"Abnormal\" is the antonym of .......... .",
+"o": [
+"unusual",
+"strange",
+"odd",
+"normal"
+],
+"a": 3,
+"x": "abnormal معناها غير طبيعي، فعكسها normal. والباقي (unusual, strange, odd) كلهم مرادفاتها.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We should .......... calm when we face danger.",
+"o": [
+"find",
+"stay",
+"give",
+"take"
+],
+"a": 1,
+"x": "التعبير الثابت هو stay calm (تفضل هادي).",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Self .......... means learning more about who you are.",
+"o": [
+"discovery",
+"esteem",
+"confidence",
+"denial"
+],
+"a": 0,
+"x": "self-discovery معناها إنك تتعلم أكتر عن نفسك وتعرف مين إنت.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "There are attractive buildings and lots of gardens. The word \"attractive\" means .......... .",
+"o": [
+"ugly",
+"beautiful",
+"dirty",
+"easy"
+],
+"a": 1,
+"x": "attractive يعني جذاب أو جميل، يعني beautiful. ugly قبيح.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "We add the prefix .......... to give the opposite of the word \"kind\".",
+"o": [
+"un",
+"in",
+"ir",
+"dis"
+],
+"a": 0,
+"x": "unkind هي عكس kind، والبادئة اللي بتتجمع معاها هي un-.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Artificial Intelligence allows the robot to .......... decisions.",
+"o": [
+"do",
+"make",
+"read",
+"put"
+],
+"a": 1,
+"x": "التعبير الثابت هو make decisions (يتخذ قرارات)، مش do.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": ".......... means the ability to understand and share someone else's feeling.",
+"o": [
+"Creation",
+"Empathy",
+"Hesitation",
+"Evil"
+],
+"a": 1,
+"x": "Empathy هي القدرة على فهم ومشاركة مشاعر غيرك. Creation إبداع، Hesitation تردد، Evil شر.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The Egyptians are .......... of their glorious past.",
+"o": [
+"natural",
+"fertile",
+"eco-friendly",
+"proud"
+],
+"a": 3,
+"x": "التعبير الثابت هو proud of (فخور بماضيه المجيد). natural طبيعي، fertile خصيب، eco-friendly صديق للبيئة — مفيش واحدة منهم بتتجمع مع of بالمعنى ده.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Creative and imaginative are .......... .",
+"o": [
+"synonyms",
+"antonyms",
+"nouns",
+"verbs"
+],
+"a": 0,
+"x": "creative (مبدع) و imaginative (واسع الخيال) قريبين في المعنى، يعني synonyms. antonyms معناها أضداد.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To .......... is to invent or think of an idea or plan.",
+"o": [
+"balance",
+"blame",
+"quit",
+"come up with"
+],
+"a": 3,
+"x": "come up with = يخترع أو يطلع بفكرة أو خطة. balance يوازن، blame يلوم، quit يسيب.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Radwan decided to .......... responsibility for his family.",
+"o": [
+"take",
+"make",
+"do",
+"write"
+],
+"a": 0,
+"x": "التعبير الثابت هو take responsibility for (يتحمل المسؤولية)، مش make ولا do ولا write.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Green .......... give us fresh air and make the environment more beautiful.",
+"o": [
+"planets",
+"planes",
+"plans",
+"plants"
+],
+"a": 3,
+"x": "plants هي النباتات اللي بتدينا هواء نضيف وتخلي البيئة أحلى. planets كواكب، planes طيارات، plans خطط.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Egypt is working .......... many smart projects.",
+"o": [
+"in",
+"on",
+"at",
+"of"
+],
+"a": 1,
+"x": "التعبير الثابت هو work on something (يشتغل على مشروع). الجملة عن مشروعات ذكية شغالة في مصر، فالصح on. in و at و of مش بيتقالوا مع work بالمعنى ده.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "Advanced robots improve our work. The word \"advanced\" here means ..........",
+"o": [
+"bad",
+"cheap",
+"silly",
+"developed"
+],
+"a": 3,
+"x": "advanced = متقدم أو متطور، يعني developed. bad سيئ، cheap رخيص، silly أحمق — ولا واحدة معناها التطور، والجملة أصلاً بتقول إن الروبوتات دي بتحسّن الشغل.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "The words \"focused\" and \"distracted\" are ..........",
+"o": [
+"antonyms",
+"nouns",
+"synonyms",
+"adverbs"
+],
+"a": 0,
+"x": "focused معناها مركّز، و distracted معناها مشتّت — المعنيين متضادين، فالكلمتين antonyms (أضداد). مش synonyms لأن المعنى مش واحد، ومش nouns ولا adverbs لأنهم صفات.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To .......... is to find a solution to a problem or a difficult situation.",
+"o": [
+"hide",
+"resolve",
+"forget",
+"sell"
+],
+"a": 1,
+"x": "resolve = يحل مشكلة أو يلاقي حل لموقف صعب، وده بالظبط اللي في التعريف. hide يخبي، forget ينسى، sell يبيع — كلهم مش معنى الحل.",
+"src": "models"
+},
+{
+"k": "mcq",
+"t": "To form the adjective from the word \"respect\" we add the suffix ..........",
+"o": [
+"-ly",
+"-ment",
+"-al",
+"-ful"
+],
+"a": 3,
+"x": "الصفة من respect هي respectful بزيادة -ful. و -ly بتتضاف للصفة عشان تعمل ظرف (respectful ← respectfully) مش العكس، و -ment و -al مش بيتستخدموا مع respect.",
+"src": "models"
+},
+{
+"k": "rewrite",
+"t": "She arrived a short time ago. (just)",
+"o": [
+"She has just arrived.",
+"She just arrived.",
+"She has arrived just.",
+"She had just arrived."
+],
+"a": 0,
+"x": "كلمة just بتتقال مع المضارع التام، لأن الحدث لسه حاصل قريب: has just arrived.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Salma was late so her mother was angry. (If)",
+"o": [
+"If Salma hadn't been late, her mother wouldn't have been angry.",
+"If Salma wasn't late, her mother wouldn't have been angry.",
+"If Salma hadn't been late, her mother wouldn't be angry.",
+"If Salma hadn't been late, her mother would have been angry."
+],
+"a": 0,
+"x": "الجملة الأصلية ماضي بسيط (was late)، والشرط هنا غير واقعي في الماضي، فنستخدم If + past perfect + would have + التصريف التالت.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Randa will finish the answers soon. (The answers)",
+"o": [
+"The answers will be finished soon by Randa.",
+"The answers will finished soon by Randa.",
+"The answers will be finish soon by Randa.",
+"The answers are finished soon by Randa."
+],
+"a": 0,
+"x": "الجملة المطلوبة مبني للمجهول: المفعول (The answers) يبقى في أول الجملة + will be + التصريف التالت finished.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Huda didn't phone me so I didn't go out. (If ..... )",
+"o": [
+"If Huda had phoned me, I would have gone out.",
+"If Huda phoned me, I would have gone out.",
+"If Huda had phoned me, I would go out.",
+"If Huda had phoned me, I wouldn't have gone out."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي (ماعملش اللي عليه فماحصلش اللي بعده): If + past perfect + would have + التصريف التالت.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "We will watch the match next Friday. (The match ..... )",
+"o": [
+"The match will be watched next Friday.",
+"The match will watched next Friday.",
+"The match will be watch next Friday.",
+"The match is watched next Friday."
+],
+"a": 0,
+"x": "مبني للمجهول: The match يبقى في أول الجملة + will be + watched، ومش محتاجين by us.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Omar said, \"I played football yesterday.\" (Omar said that...)",
+"o": [
+"Omar said that he had played football the day before.",
+"Omar said that he played football yesterday.",
+"Omar said that he had played football tomorrow.",
+"Omar said that I had played football the day before."
+],
+"a": 0,
+"x": "كلام غير مباشر: said that + past perfect (had played)، و yesterday بتتحول لـ the day before.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "The secretary will send the message to everyone next week. (be)",
+"o": [
+"The message will be sent to everyone next week.",
+"The message will sent to everyone next week.",
+"The message will be send to everyone next week.",
+"The message is sent to everyone next week."
+],
+"a": 0,
+"x": "مبني للمجهول: The message + will be + sent (+ to everyone next week).",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It's necessary to respect your teachers. (must)",
+"o": [
+"You must respect your teachers.",
+"You must to respect your teachers.",
+"You must respecting your teachers.",
+"You must respected your teachers."
+],
+"a": 0,
+"x": "must للتعبير عن الضرورة: You must respect your teachers.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Hani didn't ask me for help so I didn't help him. (If)",
+"o": [
+"If Hani had asked me for help, I would have helped him.",
+"If Hani asked me for help, I would have helped him.",
+"If Hani had asked me for help, I would help him.",
+"If Hani had asked me for help, I wouldn't have helped him."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If Hani had asked me for help, I would have helped him.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "We didn't bring the map, so we got lost. (If)",
+"o": [
+"If we had brought the map, we wouldn't have got lost.",
+"If we brought the map, we wouldn't have got lost.",
+"If we had brought the map, we wouldn't get lost.",
+"If we had brought the map, we would have got lost."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If we had brought the map, we wouldn't have got lost.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It's prohibited to lie about your identity online. (mustn't)",
+"o": [
+"You mustn't lie about your identity online.",
+"You mustn't to lie about your identity online.",
+"You mustn't lying about your identity online.",
+"You don't must lie about your identity online."
+],
+"a": 0,
+"x": "mustn't للممنوع: You mustn't lie about your identity online.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Don't waste your time. (Never)",
+"o": [
+"Never waste your time.",
+"Never to waste your time.",
+"Never wasting your time.",
+"Don't never waste your time."
+],
+"a": 0,
+"x": "Never + مصدر بدون to بتعمل أمر: Never waste your time.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "I have spoken English since 2006. (for)",
+"o": [
+"I have spoken English for 20 years.",
+"I have spoken English since 20 years.",
+"I spoke English for 20 years.",
+"I have spoken English for 2006."
+],
+"a": 0,
+"x": "for بنستخدمها مع مدة زمنية، و since مع نقطة بداية. من 2006 لحد دلوقتي بقت مدة، فالصح for 20 years.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He arrived late so he didn't catch the train. (If)",
+"o": [
+"If he hadn't arrived late, he would have caught the train.",
+"If he didn't arrive late, he would have caught the train.",
+"If he hadn't arrived late, he would catch the train.",
+"If he hadn't arrived late, he wouldn't have caught the train."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If he hadn't arrived late, he would have caught the train.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "I advise you to sleep early. (should)",
+"o": [
+"You should sleep early.",
+"You should to sleep early.",
+"You should sleeps early.",
+"You should sleeping early."
+],
+"a": 0,
+"x": "should للنصيحة: You should sleep early.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "The teacher will correct the exam. (The exam)",
+"o": [
+"The exam will be corrected by the teacher.",
+"The exam will corrected by the teacher.",
+"The exam will be correct by the teacher.",
+"The exam is corrected by the teacher."
+],
+"a": 0,
+"x": "مبني للمجهول: The exam + will be + corrected + by the teacher.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It isn't allowed to smoke in hospitals. (mustn't)",
+"o": [
+"You mustn't smoke in hospitals.",
+"You mustn't to smoke in hospitals.",
+"You mustn't smoking in hospitals.",
+"You don't must smoke in hospitals."
+],
+"a": 0,
+"x": "mustn't للممنوع: You mustn't smoke in hospitals.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "We have lived in Giza since 2020. (for)",
+"o": [
+"We have lived in Giza for six years.",
+"We have lived in Giza since six years.",
+"We lived in Giza for six years.",
+"We have lived in Giza for 2020."
+],
+"a": 0,
+"x": "for بتتقال مع المدة، و since مع نقطة البداية. من 2020 لحد 2026 بقت 6 سنين، فالصح for six years.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "I advise you to read the novel. (should)",
+"o": [
+"You should read the novel.",
+"You should to read the novel.",
+"You should reads the novel.",
+"You should reading the novel."
+],
+"a": 0,
+"x": "should للنصيحة: You should read the novel.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Shady will wash the car. (by)",
+"o": [
+"The car will be washed by Shady.",
+"The car will washed by Shady.",
+"The car will be wash by Shady.",
+"The car is washed by Shady."
+],
+"a": 0,
+"x": "مبني للمجهول مع by: The car will be washed by Shady.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Never come to school late. (Don't)",
+"o": [
+"Don't come to school late.",
+"Not come to school late.",
+"Don't coming to school late.",
+"Don't came to school late."
+],
+"a": 0,
+"x": "Don't + مصدر بتعمل نفس معنى Never + مصدر: Don't come to school late.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It was raining. We went outside. (Although)",
+"o": [
+"Although it was raining, we went outside.",
+"Although it was raining, but we went outside.",
+"Although it was raining, so we went outside.",
+"Although it was raining, we didn't go outside."
+],
+"a": 0,
+"x": "Although بتاخد جملة كاملة: Although it was raining, we went outside.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He will paint the flat soon. (The flat)",
+"o": [
+"The flat will be painted soon (by him).",
+"The flat will painted soon.",
+"The flat will be paint soon.",
+"The flat is painted soon."
+],
+"a": 0,
+"x": "مبني للمجهول: The flat will be painted soon (by him).",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It is a good idea to sleep early. (should)",
+"o": [
+"You should sleep early.",
+"You should to sleep early.",
+"You should sleeps early.",
+"You should sleeping early."
+],
+"a": 0,
+"x": "should للنصيحة: You should sleep early.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Ayman said to Hamza, \"I will give you the money you need.\" (told)",
+"o": [
+"Ayman told Hamza that he would give him the money he needed.",
+"Ayman told Hamza that he will give him the money he needs.",
+"Ayman said Hamza that he would give him the money he needed.",
+"Ayman told Hamza that he would gave him the money he needed."
+],
+"a": 0,
+"x": "كلام غير مباشر مع told: will بتتحول لـ would، و you لـ him، و need لـ needed.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "The secretary finished the report one minute ago. (just)",
+"o": [
+"The secretary has just finished the report.",
+"The secretary just finished the report.",
+"The secretary has finished just the report.",
+"The secretary had just finished the report."
+],
+"a": 0,
+"x": "just بتتقال مع المضارع التام: has just finished.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It is necessary to follow the rules. (must)",
+"o": [
+"You must follow the rules.",
+"You must to follow the rules.",
+"You must following the rules.",
+"You must followed the rules."
+],
+"a": 0,
+"x": "must للضرورة: You must follow the rules.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He did the tasks a moment ago. (just)",
+"o": [
+"He has just done the tasks.",
+"He just did the tasks.",
+"He has done just the tasks.",
+"He has just did the tasks."
+],
+"a": 0,
+"x": "just مع المضارع التام: has just done.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He will send a text message to his friend. (be)",
+"o": [
+"A text message will be sent to his friend.",
+"A text message will sent to his friend.",
+"A text message will be send to his friend.",
+"A text message is sent to his friend."
+],
+"a": 0,
+"x": "مبني للمجهول: المفعول (A text message) يبقى في الأول + will be + التصريف التالت sent، والباقي زي ما هو.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He said, \"I'm meeting her tomorrow.\" (the day after)",
+"o": [
+"He said (that) he was meeting her the day after.",
+"He said that he is meeting her tomorrow.",
+"He said that he was meeting her yesterday.",
+"He said that he was meet her the day after."
+],
+"a": 0,
+"x": "كلام غير مباشر: I'm meeting بتتحول لـ he was meeting، و tomorrow لـ the day after.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "It's essential to balance screen use with physical activity. (must)",
+"o": [
+"You must balance screen use with physical activity.",
+"You must to balance screen use with physical activity.",
+"You must balancing screen use with physical activity.",
+"You must balanced screen use with physical activity."
+],
+"a": 0,
+"x": "must للضرورة: You must balance screen use with physical activity.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "They lost the match because they didn't score one goal. (if)",
+"o": [
+"If they had scored one goal, they wouldn't have lost the match.",
+"If they scored one goal, they wouldn't have lost the match.",
+"If they had scored one goal, they wouldn't lose the match.",
+"If they had scored one goal, they would have lost the match."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If they had scored one goal, they wouldn't have lost the match.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Schools will use robots to teach students in the future. (be)",
+"o": [
+"Robots will be used to teach students (by schools) in the future.",
+"Robots will used to teach students in the future.",
+"Robots will be use to teach students in the future.",
+"Robots are used to teach students in the future."
+],
+"a": 0,
+"x": "مبني للمجهول في المستقبل: Robots will be used to teach students.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "We will use driverless cars in the future. (be)",
+"o": [
+"Driverless cars will be used in the future.",
+"Driverless cars will used in the future.",
+"Driverless cars will be use in the future.",
+"Driverless cars are used in the future."
+],
+"a": 0,
+"x": "مبني للمجهول في المستقبل: Driverless cars will be used in the future.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "\"I will go to the library tomorrow\", Mona said to me. (told)",
+"o": [
+"Mona told me that she would go to the library the following day.",
+"Mona told me that she will go to the library tomorrow.",
+"Mona said me that she would go to the library the following day.",
+"Mona told me that she would went to the library the following day."
+],
+"a": 0,
+"x": "كلام غير مباشر مع told: will بتتحول لـ would، و tomorrow لـ the following day.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He didn't win the match because he didn't train hard. (If)",
+"o": [
+"If he had trained hard, he would have won the match.",
+"If he trained hard, he would have won the match.",
+"If he had trained hard, he would win the match.",
+"If he had trained hard, he wouldn't have won the match."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If he had trained hard, he would have won the match.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "I advise you not to waste your time. (Don't)",
+"o": [
+"Don't waste your time.",
+"Not waste your time.",
+"Don't wasting your time.",
+"Don't wasted your time."
+],
+"a": 0,
+"x": "Don't + مصدر بتعمل النصيحة بعدم العمل: Don't waste your time.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "They will sell the house next week. (be)",
+"o": [
+"The house will be sold next week.",
+"The house will sold next week.",
+"The house will be sell next week.",
+"The house is sold next week."
+],
+"a": 0,
+"x": "مبني للمجهول في المستقبل: The house will be sold next week.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He has lived in Minia since 2020. (for)",
+"o": [
+"He has lived in Minia for six years.",
+"He has lived in Minia since six years.",
+"He lived in Minia for six years.",
+"He has lived in Minia for 2020."
+],
+"a": 0,
+"x": "for مع المدة: من 2020 لحد 2026 بقت 6 سنين، فالصح for six years.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Adham will prepare the report. (The report)",
+"o": [
+"The report will be prepared by Adham.",
+"The report will prepared by Adham.",
+"The report will be prepare by Adham.",
+"The report is prepared by Adham."
+],
+"a": 0,
+"x": "مبني للمجهول: The report will be prepared by Adham.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "She got up late. She caught the train. (Although)",
+"o": [
+"Although she got up late, she caught the train.",
+"Although she got up late, but she caught the train.",
+"Although she got up late, so she caught the train.",
+"Although she got up late, she didn't catch the train."
+],
+"a": 0,
+"x": "Although + جملة كاملة: Although she got up late, she caught the train.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "My friend said, \"We are going to the park\". (that)",
+"o": [
+"My friend said that they were going to the park.",
+"My friend said that they are going to the park.",
+"My friend said that we were going to the park.",
+"My friend said that they were go to the park."
+],
+"a": 0,
+"x": "كلام غير مباشر: are بتتحول لـ were، و We بتتحول لـ they لأن اللي بيتكلم بقى شخص تاني، و that بتربط الجملتين.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Amr lost because he didn't train hard. (If)",
+"o": [
+"If Amr had trained hard, he wouldn't have lost.",
+"If Amr trained hard, he wouldn't have lost.",
+"If Amr had trained hard, he wouldn't lose.",
+"If Amr had trained hard, he would have lost."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If + past perfect (had trained) + would have + التصريف التالت (lost).",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Asmaa won't see the giraffe. (seen)",
+"o": [
+"The giraffe won't be seen by Asmaa.",
+"The giraffe won't seen by Asmaa.",
+"The giraffe won't be see by Asmaa.",
+"The giraffe isn't seen by Asmaa."
+],
+"a": 0,
+"x": "مبني للمجهول في المستقبل: المفعول (The giraffe) يبقى في الأول + won't be + التصريف التالت seen + by Asmaa.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Salma was clever so she joined the first team. (If)",
+"o": [
+"If Salma hadn't been clever, she wouldn't have joined the first team.",
+"If Salma wasn't clever, she wouldn't have joined the first team.",
+"If Salma hadn't been clever, she wouldn't join the first team.",
+"If Salma hadn't been clever, she would have joined the first team."
+],
+"a": 0,
+"x": "شرط غير واقعي في الماضي: If + past perfect منفي (hadn't been) + wouldn't have + التصريف التالت (joined).",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "I advise you to do sports. (should)",
+"o": [
+"You should do sports.",
+"You should to do sports.",
+"You should does sports.",
+"You should doing sports."
+],
+"a": 0,
+"x": "should للنصيحة: You should do sports.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "My friend said, \"I can help you with your project now.\" (that)",
+"o": [
+"My friend said that he/she could help me with my project then.",
+"My friend said that he can help me with my project now.",
+"My friend said that he could helped me with my project then.",
+"My friend told that he could help me with my project then."
+],
+"a": 0,
+"x": "كلام غير مباشر: can بتتحول لـ could، و now لـ then، و you لـ me لأن اللي بيتكلم بقى أنا.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "Omar was very sick. He went to school. (although)",
+"o": [
+"Omar went to school although he was very sick.",
+"Omar went to school although but he was very sick.",
+"Omar went to school although he is very sick.",
+"Omar went to school although he wasn't very sick."
+],
+"a": 0,
+"x": "although بتربط التناقض: هو كان تعبان جدًا ومع ذلك راح المدرسة. ينفع الترتيبين: Omar went to school although he was very sick. أو Although Omar was very sick, he went to school.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "He did not bring his umbrella, so he got wet. (if)",
+"o": [
+"If he had brought his umbrella, he wouldn't have got wet.",
+"If he brought his umbrella, he wouldn't have got wet.",
+"If he had brought his umbrella, he wouldn't get wet.",
+"If he had brought his umbrella, he would have got wet."
+],
+"a": 0,
+"x": "الجملة الأصلية في الماضي، فبنعمل شرط غير واقعي في الماضي: If + had + التصريف التالت (had brought) + would have + التصريف التالت (got). وخلي بالك did not bring بتتحول للمثبت في الشرط: if he had brought.",
+"src": "rewrite"
+},
+{
+"k": "rewrite",
+"t": "My mother will cook lunch. (Lunch)",
+"o": [
+"Lunch will be cooked by my mother.",
+"Lunch will cooked by my mother.",
+"Lunch will be cook by my mother.",
+"Lunch is cooked by my mother."
+],
+"a": 0,
+"x": "مبني للمجهول: Lunch (المفعول) في الأول + will be + التصريف التالت cooked + by my mother.",
+"src": "rewrite"
+},
+{
+"k": "form",
+"t": "You should (obeyed) your teachers.",
+"o": [
+"obey",
+"obeyed",
+"to obey",
+"obeys"
+],
+"a": 0,
+"x": "بعد should بنستخدم المصدر بدون to، فالصح obey مش obeyed.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Never (comes) late for school.",
+"o": [
+"come",
+"comes",
+"came",
+"to come"
+],
+"a": 0,
+"x": "بعد Never في الأمر بنستخدم المصدر: Never come، مش comes.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Adham (say) it was an interesting story.",
+"o": [
+"said",
+"say",
+"says",
+"saying"
+],
+"a": 0,
+"x": "الجملة في الماضي (was an interesting story)، فالفعل say لازم يتحول لـ said.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "(Did) you tidied your room yet?",
+"o": [
+"Have",
+"Did",
+"Has",
+"Do"
+],
+"a": 0,
+"x": "السؤال بـ yet لازم يكون مضارع تام: Have you tidied your room yet? Did مش بتتجمع مع yet.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "You (mustn't) follow safety rules.",
+"o": [
+"must",
+"mustn't",
+"must to",
+"should to"
+],
+"a": 0,
+"x": "الجملة إلزام (لازم تتبع قواعد الأمان)، فالصح must. mustn't معناها ممنوع، وده عكس المعنى المطلوب.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Adham, (listened) to me carefully.",
+"o": [
+"listen",
+"listened",
+"listens",
+"to listen"
+],
+"a": 0,
+"x": "النداء بالأمر: Adham, listen to me — مصدر بدون to، مش listened.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "I (not see) the movie yet.",
+"o": [
+"haven't seen",
+"didn't see",
+"don't see",
+"hadn't saw"
+],
+"a": 0,
+"x": "yet بتستخدم مع المضارع التام المنفي: I haven't seen the movie yet.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "We should (discussion) our ideas before choosing the best one.",
+"o": [
+"discuss",
+"discussion",
+"discussed",
+"discussing"
+],
+"a": 0,
+"x": "بعد should بنستخدم المصدر، والفعل اللي جاي من discussion هو discuss.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "(Didn't) explore ideas from only one person or point of view.",
+"o": [
+"Don't",
+"Didn't",
+"Doesn't",
+"Not"
+],
+"a": 0,
+"x": "أمر منفي: Don't explore ideas from only one person — مش Didn't.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "We (live) in this city since 2017.",
+"o": [
+"have lived",
+"live",
+"lived",
+"have living"
+],
+"a": 0,
+"x": "since 2017 بتستخدم مع المضارع التام: have lived.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "The exam papers will (check) by the teacher.",
+"o": [
+"be checked",
+"check",
+"checked",
+"be check"
+],
+"a": 0,
+"x": "مبني للمجهول بعد will: will be checked.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Hana said that she (be) studying science then.",
+"o": [
+"was",
+"is",
+"were",
+"be"
+],
+"a": 0,
+"x": "كلام غير مباشر عن حدث كان مستمر في الماضي: she was studying.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Malak told me that she (can) help me with my homework.",
+"o": [
+"could",
+"can",
+"will",
+"would can"
+],
+"a": 0,
+"x": "في الكلام غير المباشر can بتتحول لـ could.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "He should (done) his tasks.",
+"o": [
+"do",
+"done",
+"did",
+"to do"
+],
+"a": 0,
+"x": "بعد should بنستخدم المصدر: do، مش done.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "The teacher has already (notice) the improvement in your work.",
+"o": [
+"noticed",
+"notice",
+"noticing",
+"to notice"
+],
+"a": 0,
+"x": "المضارع التام: has + التصريف التالت noticed.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Ayman (said) Mona that she could go shopping.",
+"o": [
+"told",
+"said",
+"tell",
+"telling"
+],
+"a": 0,
+"x": "مع وجود الشخص اللي بنكلمه بنستخدم told: Ayman told Mona that she could go shopping.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Don't (gave) up easily.",
+"o": [
+"give",
+"gave",
+"given",
+"to give"
+],
+"a": 0,
+"x": "بعد Don't بنستخدم المصدر: give up، مش gave.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If he had driven carefully, he would (avoid) the accident.",
+"o": [
+"have avoided",
+"avoid",
+"avoided",
+"have avoid"
+],
+"a": 0,
+"x": "الشرط التالت: would have + التصريف التالت avoided.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "We (go) to London next summer.",
+"o": [
+"will go",
+"go",
+"went",
+"are go"
+],
+"a": 0,
+"x": "next summer مؤشر على المستقبل: will go.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "She has (win) the prize for poetry.",
+"o": [
+"won",
+"win",
+"winned",
+"winning"
+],
+"a": 0,
+"x": "المضارع التام: has + التصريف التالت won.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "He said his mother (were) cooking then.",
+"o": [
+"was",
+"were",
+"is",
+"be"
+],
+"a": 0,
+"x": "كلام غير مباشر عن حدث كان مستمر: his mother was cooking.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Don't eat while the teacher is (explain) .",
+"o": [
+"explaining",
+"explain",
+"explained",
+"explains"
+],
+"a": 0,
+"x": "المضارع المستمر بعد is: is explaining.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Mazen (say) it was an interesting story.",
+"o": [
+"said",
+"say",
+"says",
+"saying"
+],
+"a": 0,
+"x": "الجملة في الماضي (was an interesting story)، فالفعل said.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If she had studied harder, she would (pass) the exam.",
+"o": [
+"have passed",
+"pass",
+"passed",
+"have pass"
+],
+"a": 0,
+"x": "الشرط التالت: would have + التصريف التالت passed.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If he (revise) well, he would have got high marks.",
+"o": [
+"had revised",
+"revised",
+"has revised",
+"had revise"
+],
+"a": 0,
+"x": "الشرط التالت: If + past perfect (had revised)، والنتيجة would have + التصريف التالت.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "(not be) afraid of making mistakes.",
+"o": [
+"Don't be",
+"Not be",
+"Didn't be",
+"Don't"
+],
+"a": 0,
+"x": "أمر منفي: Don't be afraid of making mistakes.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "In the future, driverless cars (use) .",
+"o": [
+"will be used",
+"will use",
+"will used",
+"will be using"
+],
+"a": 0,
+"x": "مستقبل مبني للمجهول: will be + used.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If he (be) ill, he would have gone to school.",
+"o": [
+"hadn't been",
+"wasn't",
+"hadn't",
+"didn't be"
+],
+"a": 0,
+"x": "الشرط التالت المنفي: If he hadn't been ill, he would have gone to school.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "He (said) her to turn off the light.",
+"o": [
+"told",
+"said",
+"tell",
+"say"
+],
+"a": 0,
+"x": "مع وجود الشخص بنستخدم told: He told her to turn off the light.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "You (mustn't) use a strong password to be safe online.",
+"o": [
+"must",
+"mustn't",
+"must to",
+"should to"
+],
+"a": 0,
+"x": "الجملة نصيحة إلزامية للأمان، فالصح must. mustn't معناها ممنوع، وده عكس المطلوب.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "We (read) three chapters already.",
+"o": [
+"have read",
+"read",
+"have reading",
+"has read"
+],
+"a": 0,
+"x": "already مع المضارع التام: have read.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "He should (done) his task.",
+"o": [
+"do",
+"done",
+"did",
+"to do"
+],
+"a": 0,
+"x": "بعد should بنستخدم المصدر: do، مش done.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Omar said that he (played) basketball the day before.",
+"o": [
+"had played",
+"played",
+"has played",
+"had play"
+],
+"a": 0,
+"x": "كلام غير مباشر عن الماضي: had played + the day before.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Tourists (visit) the museum since last week.",
+"o": [
+"have visited",
+"visit",
+"visited",
+"have visiting"
+],
+"a": 0,
+"x": "since last week مع المضارع التام: have visited.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "You mustn't (told) personal information to strangers online.",
+"o": [
+"tell",
+"told",
+"telling",
+"to tell"
+],
+"a": 0,
+"x": "بعد mustn't بنستخدم المصدر: tell، مش told.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If Amr had studied harder, he (succeed) in the test.",
+"o": [
+"would have succeeded",
+"succeed",
+"would succeed",
+"would have succeed"
+],
+"a": 0,
+"x": "الشرط التالت: would have + التصريف التالت succeeded.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "My mother (said) me to buy bread.",
+"o": [
+"told",
+"said",
+"tell",
+"say"
+],
+"a": 0,
+"x": "مع وجود الشخص بنستخدم told: My mother told me to buy bread.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If she had finished her homework, she (watch) the film.",
+"o": [
+"would have watched",
+"watch",
+"would watch",
+"would have watch"
+],
+"a": 0,
+"x": "الشرط التالت: would have + التصريف التالت watched.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "She has (ever) visited Aswan.",
+"o": [
+"never",
+"ever",
+"yet",
+"no"
+],
+"a": 0,
+"x": "ever مبتتقالش كده في الجملة الموجبة — بتتقال في السؤال (Have you ever...؟) أو مع النفي. فبنحولها لـ never: She has never visited Aswan، ومعناها ولا مرة.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "If he had trained well, he (play) the match.",
+"o": [
+"would have played",
+"play",
+"would play",
+"would have play"
+],
+"a": 0,
+"x": "الشرط التالت: would have + التصريف التالت played.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Students (mustn't) come to school on time.",
+"o": [
+"must",
+"mustn't",
+"must to",
+"should to"
+],
+"a": 0,
+"x": "الجملة معناها لازم يوصلوا المدرسة في الميعاد، فالصح must. الكلمة بين القوسين (mustn't) بتتحول لـ must عشان المعنى موجب، لأن mustn't معناها ممنوع، وممنوع يوصلوا في الميعاد كلام مش منطقي.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Don't (ate) while the teacher is explaining.",
+"o": [
+"eat",
+"ate",
+"eaten",
+"to eat"
+],
+"a": 0,
+"x": "بعد Don't بنستخدم المصدر: eat، مش ate.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "I (not see) that movie yet.",
+"o": [
+"haven't seen",
+"didn't see",
+"don't see",
+"hadn't saw"
+],
+"a": 0,
+"x": "yet بتتقال مع المضارع التام المنفي: I haven't seen that movie yet.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "You (must) tell your personal information to everyone.",
+"o": [
+"mustn't",
+"must",
+"mustn't to",
+"don't must"
+],
+"a": 0,
+"x": "الجملة نهي (متحكيش معلوماتك الشخصية لأي حد)، فبنحول must لـ mustn't. لو سيبتها must يبقى المعنى بيقلب لآمر خطير.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Adam, (listened) to me carefully.",
+"o": [
+"listen",
+"listened",
+"listens",
+"to listen"
+],
+"a": 0,
+"x": "النداء بالأمر: Adam, listen to me — مصدر بدون to، مش listened.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "We (live) in this city since 2020.",
+"o": [
+"have lived",
+"live",
+"lived",
+"have living"
+],
+"a": 0,
+"x": "since 2020 بتتقال مع المضارع التام: have lived.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "I expect that Walid (win) the match.",
+"o": [
+"will win",
+"wins",
+"won",
+"would win"
+],
+"a": 0,
+"x": "بعد I expect that المتكلم بيتوقع حاجة في المستقبل، فالصح will win — ودي الإجابة الرسمية كمان.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Ahmed, (listened) to me carefully.",
+"o": [
+"listen",
+"listened",
+"listens",
+"to listen"
+],
+"a": 0,
+"x": "النداء بالأمر: Ahmed, listen to me — مصدر بدون to، مش listened.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "More driverless cars will (use) in the future.",
+"o": [
+"be used",
+"use",
+"used",
+"be use"
+],
+"a": 0,
+"x": "بعد will في المبني للمجهول: will be + التصريف التالت، فالصح will be used — لأن العربيات هي اللي هتُستخدم، مش هي اللي بتستخدم.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "Don't (talking) while the teacher is explaining the lesson.",
+"o": [
+"talk",
+"talking",
+"talked",
+"to talk"
+],
+"a": 0,
+"x": "بعد Don't في الأمر بنستخدم المصدر بدون to: Don't talk، مش talking.",
+"src": "form"
+},
+{
+"k": "form",
+"t": "She told me that she (will) buy fruit on her way back from school.",
+"o": [
+"would",
+"will",
+"can",
+"would to"
+],
+"a": 0,
+"x": "كلام منقول بعد told: will بتتحول لـ would، فالجملة she would buy fruit.",
+"src": "form"
+}
+];
+
+;
+/* ===== Sound: every cue is synthesised in the page with Web Audio =====
+   No recordings from the show, nothing downloaded. Original cues that
+   aim for the same feel: low pulsing strings, clock tick, heartbeat,
+   bright correct chime, dull buzz, drumroll, rising sting, win fanfare. */
+window.Snd = (function () {
+  var ctx = null, master = null, muted = false, noiseBuf = null, analyser = null, probeBuf = null;
+  var bed = null, bedTimer = null, step = 0, nextAt = 0, beatCount = 0;
+  var BPM = 92, SPB = 60 / BPM;
+
+  function init() {
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 3.2;
+    comp.attack.value = 0.004; comp.release.value = 0.25;
+    master = ctx.createGain();
+    master.gain.value = muted ? 0 : 0.9;
+    master.connect(comp); comp.connect(ctx.destination);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+    probeBuf = new Float32Array(analyser.fftSize);
+    master.connect(analyser);
+    // noise buffer for ticks / drums / crowd
+    var n = ctx.sampleRate * 2, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    noiseBuf = b;
+  }
+  function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
+  function t0() { return ctx.currentTime + 0.001; }
+
+  function osc(freq, when, dur, opt) {
+    opt = opt || {};
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = opt.type || 'sine';
+    o.frequency.setValueAtTime(freq, when);
+    if (opt.to) o.frequency.exponentialRampToValueAtTime(Math.max(20, opt.to), when + (opt.glide || dur));
+    if (opt.detune) o.detune.setValueAtTime(opt.detune, when);
+    var node = o;
+    if (opt.lp) {
+      var f = ctx.createBiquadFilter(); f.type = 'lowpass';
+      f.frequency.setValueAtTime(opt.lp, when);
+      if (opt.lpTo) f.frequency.exponentialRampToValueAtTime(opt.lpTo, when + dur);
+      f.Q.value = opt.q || 0.8; o.connect(f); node = f;
+    }
+    node.connect(g); g.connect(opt.bus || master);
+    var peak = opt.gain == null ? 0.18 : opt.gain;
+    var a = opt.attack == null ? 0.012 : opt.attack;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(peak, when + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    o.start(when); o.stop(when + dur + 0.05);
+    return o;
+  }
+
+  function noise(when, dur, opt) {
+    opt = opt || {};
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = opt.type || 'bandpass';
+    f.frequency.setValueAtTime(opt.freq || 1200, when);
+    if (opt.to) f.frequency.exponentialRampToValueAtTime(opt.to, when + dur);
+    f.Q.value = opt.q || 1.2;
+    var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, when);
+    var peak = opt.gain == null ? 0.12 : opt.gain;
+    g.gain.exponentialRampToValueAtTime(peak, when + (opt.attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    s.connect(f); f.connect(g); g.connect(opt.bus || master);
+    s.start(when); s.stop(when + dur + 0.05);
+    return { src: s, gain: g, filter: f };
+  }
+
+  /* ---------- tension bed ---------- */
+  var PATTERN = [55, 55, 65.41, 55, 55, 73.42, 65.41, 55]; // low string ostinato on A
+
+  function bedStart() {
+    if (!ctx || bed) return;
+    var g = ctx.createGain(); g.gain.value = 0.0; g.connect(master);
+    var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.7;
+    f.connect(g);
+    var o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = 'sawtooth'; o2.type = 'sawtooth';
+    o1.frequency.value = 110; o2.frequency.value = 110; o2.detune.value = 7;
+    var pg = ctx.createGain(); pg.gain.value = 0.035;
+    o1.connect(f); o2.connect(f); f.connect(pg); pg.connect(g);
+    o1.start(); o2.start();
+    g.gain.linearRampToValueAtTime(0.10, ctx.currentTime + 1.2);
+    bed = { g: g, f: f, o1: o1, o2: o2, pg: pg };
+    step = 0; beatCount = 0; nextAt = ctx.currentTime + 0.08;
+    bedTimer = setInterval(schedule, 90);
+  }
+  function schedule() {
+    if (!bed || !ctx) return;
+    while (nextAt < ctx.currentTime + 0.35) {
+      var when = nextAt, note = PATTERN[step % PATTERN.length];
+      // bowed low string pulse
+      osc(note, when, SPB * 0.62, { type: 'sawtooth', gain: 0.09, attack: 0.02, lp: 420, q: 0.9 });
+      if (step % 4 === 0) { // heartbeat-ish low thump
+        osc(41.2, when, 0.34, { type: 'sine', gain: 0.16, attack: 0.008, to: 34 });
+        osc(82.4, when, 0.2, { type: 'triangle', gain: 0.05, attack: 0.008 });
+      }
+      // faint high shimmer every bar
+      if (step % 8 === 6) osc(880, when, 0.9, { type: 'sine', gain: 0.018, attack: 0.2 });
+      step++; beatCount++;
+      nextAt += SPB / 2;
+    }
+  }
+  function bedStop(fade) {
+    if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+    if (!bed) return;
+    var b = bed; bed = null;
+    var now = ctx.currentTime, d = fade == null ? 0.35 : fade;
+    try {
+      b.g.gain.cancelScheduledValues(now);
+      b.g.gain.setValueAtTime(b.g.gain.value, now);
+      b.g.gain.linearRampToValueAtTime(0.0001, now + d);
+      b.o1.stop(now + d + 0.1); b.o2.stop(now + d + 0.1);
+    } catch (e) {}
+  }
+  function bedTense(level) {
+    if (!bed) return;
+    var now = ctx.currentTime;
+    bed.f.frequency.cancelScheduledValues(now);
+    bed.f.frequency.linearRampToValueAtTime(520 + 700 * level, now + 0.6);
+    bed.pg.gain.cancelScheduledValues(now);
+    bed.pg.gain.linearRampToValueAtTime(0.035 + 0.05 * level, now + 0.6);
+  }
+
+  /* ---------- cues ---------- */
+  function select() {
+    if (!ctx) return;
+    var w = t0();
+    osc(1180, w, 0.09, { type: 'sine', gain: 0.1, to: 760 });
+    osc(590, w, 0.07, { type: 'triangle', gain: 0.06 });
+  }
+  function tick() {
+    if (!ctx) return;
+    var w = t0();
+    noise(w, 0.035, { type: 'bandpass', freq: 2600, q: 2.4, gain: 0.34 });
+    osc(1500, w, 0.03, { type: 'square', gain: 0.12 });
+  }
+  function heartbeat() {
+    if (!ctx) return;
+    var w = t0();
+    osc(52, w, 0.18, { type: 'sine', gain: 0.24, to: 40 });
+    osc(48, w + 0.17, 0.2, { type: 'sine', gain: 0.17, to: 36 });
+  }
+  function correct() {
+    if (!ctx) return;
+    bedStop(0.25);
+    var w = t0(), notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach(function (f, i) {
+      osc(f, w + i * 0.075, 0.55, { type: 'triangle', gain: 0.16, attack: 0.005 });
+      osc(f * 2, w + i * 0.075, 0.35, { type: 'sine', gain: 0.05 });
+    });
+    osc(261.63, w, 0.7, { type: 'sine', gain: 0.08 });
+  }
+  function wrong() {
+    if (!ctx) return;
+    bedStop(0.1);
+    var w = t0();
+    osc(112, w, 0.75, { type: 'sawtooth', gain: 0.2, to: 74, lp: 900, lpTo: 400, q: 2 });
+    osc(118, w, 0.75, { type: 'square', gain: 0.09, to: 78, lp: 700 });
+    osc(55, w, 0.5, { type: 'sine', gain: 0.2, to: 40 });
+  }
+  function drumroll() {
+    if (!ctx) return;
+    var w = t0(), d = 1.25;
+    var n = noise(w, d, { type: 'bandpass', freq: 500, to: 2200, q: 1.1, gain: 0.34, attack: 0.05 });
+    var lfo = ctx.createOscillator(), lg = ctx.createGain();
+    lfo.frequency.value = 17; lg.gain.value = 0.1;
+    lfo.connect(lg); lg.connect(n.gain.gain); lfo.start(w); lfo.stop(w + d);
+    osc(70, w + d, 0.5, { type: 'sine', gain: 0.42, to: 42 });
+    noise(w + d, 0.35, { type: 'lowpass', freq: 500, gain: 0.2 });
+  }
+  function sting() {
+    if (!ctx) return;
+    var w = t0();
+    osc(196, w, 0.5, { type: 'sawtooth', gain: 0.13, to: 784, lp: 800, lpTo: 3600, q: 1.4 });
+    osc(392, w + 0.28, 0.45, { type: 'triangle', gain: 0.1, to: 1174 });
+    noise(w, 0.4, { type: 'highpass', freq: 900, gain: 0.05 });
+  }
+  function fanfare() {
+    if (!ctx) return;
+    var w = t0();
+    var seq = [[392, 0], [523.25, 0.14], [659.25, 0.28], [783.99, 0.42]];
+    seq.forEach(function (s) {
+      osc(s[0], w + s[1], 0.5, { type: 'sawtooth', gain: 0.13, lp: 2400, q: 0.6, attack: 0.01 });
+      osc(s[0] / 2, w + s[1], 0.5, { type: 'triangle', gain: 0.07 });
+    });
+    [392, 523.25, 659.25, 783.99, 1046.5].forEach(function (f) {
+      osc(f, w + 0.62, 1.9, { type: 'sawtooth', gain: 0.085, lp: 3000, attack: 0.02 });
+      osc(f * 2, w + 0.62, 1.2, { type: 'sine', gain: 0.03 });
+    });
+    noise(w + 0.6, 1.4, { type: 'highpass', freq: 4000, gain: 0.05, attack: 0.05 });
+  }
+  function whoosh() {
+    if (!ctx) return;
+    var w = t0();
+    noise(w, 0.42, { type: 'bandpass', freq: 2400, to: 400, q: 0.8, gain: 0.1 });
+  }
+  function crowd() {
+    if (!ctx) return;
+    var w = t0();
+    for (var i = 0; i < 7; i++) {
+      noise(w + i * 0.13, 0.5, { type: 'bandpass', freq: 700 + Math.random() * 1400, q: 0.7, gain: 0.045, attack: 0.08 });
+    }
+  }
+  function ring() {
+    if (!ctx) return;
+    var w = t0();
+    for (var i = 0; i < 3; i++) {
+      osc(440, w + i * 0.5, 0.22, { type: 'sine', gain: 0.09 });
+      osc(480, w + i * 0.5 + 0.02, 0.22, { type: 'sine', gain: 0.08 });
+    }
+  }
+  function win() { fanfare(); }
+
+  function setMuted(m) {
+    muted = !!m;
+    if (master) {
+      var now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(muted ? 0.0001 : 0.9, now + 0.2);
+    }
+    return muted;
+  }
+
+  return {
+    init: init, resume: resume, isMuted: function () { return muted; }, setMuted: setMuted,
+    bedStart: bedStart, bedStop: bedStop, bedTense: bedTense,
+    select: select, tick: tick, heartbeat: heartbeat, correct: correct, wrong: wrong,
+    drumroll: drumroll, sting: sting, fanfare: fanfare, win: win, whoosh: whoosh,
+    crowd: crowd, ring: ring,
+    state: function () { return ctx ? ctx.state : 'none'; },
+    level: function () {
+      if (!analyser) return 0;
+      analyser.getFloatTimeDomainData(probeBuf);
+      var s = 0;
+      for (var i = 0; i < probeBuf.length; i++) s += probeBuf[i] * probeBuf[i];
+      return Math.sqrt(s / probeBuf.length);
+    }
+  };
+})();
+
+;
+/* ===== من سيربح المليون — game logic ===== */
+(function () {
+  'use strict';
+  var PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
+  var SAFE = [4, 9];               // 1,000 and 32,000
+  var TOTAL = 15, SECONDS = 60;
+  var $ = function (s) { return document.querySelector(s); };
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+  function money(n) { return n.toLocaleString('en-US'); }
+
+  var G = {
+    rung: 0, qs: [], q: null, opts: [], correctIdx: -1,
+    picked: -1, locked: false, timer: null, endsAt: 0, left: SECONDS,
+    used: { a: false, b: false, c: false }, over: false, lastTick: -1
+  };
+
+  /* ---------- helpers ---------- */
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function show(id) {
+    ['start', 'game', 'end'].forEach(function (s) { $('#' + s).classList.toggle('on', s === id); });
+    document.body.classList.toggle('ingame', id === 'game');
+  }
+  function setMuteIcon() {
+    var m = Snd.isMuted();
+    var ic = m
+      ? '<path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'
+      : '<path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>';
+    $('#icSnd').innerHTML = ic; $('#icSnd2').innerHTML = ic;
+    $('#muteBtn').setAttribute('aria-pressed', m ? 'true' : 'false');
+    $('#muteBtn2').setAttribute('aria-pressed', m ? 'true' : 'false');
+  }
+
+  /* ---------- motes ---------- */
+  (function motes() {
+    var box = $('#motes'), h = '';
+    for (var i = 0; i < 16; i++) {
+      h += '<span class="mote" style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' +
+        (55 + Math.random() * 45).toFixed(1) + '%;animation-delay:' + (Math.random() * 12).toFixed(1) +
+        's;animation-duration:' + (9 + Math.random() * 8).toFixed(1) + 's"></span>';
+    }
+    box.innerHTML = h;
+  })();
+
+  /* ---------- start ---------- */
+  function start() {
+    Snd.init(); Snd.resume();
+    stopConfetti();
+    G.rung = 0; G.over = false; G.picked = -1; G.locked = false;
+    G.used = { a: false, b: false, c: false };
+    G.qs = shuffle(window.QUESTIONS).slice(0, TOTAL);
+    ['ll5050', 'llAud', 'llPhone'].forEach(function (id) { $('#' + id).classList.remove('used'); $('#' + id).disabled = false; });
+    show('game');
+    buildLadder();
+    renderQ();
+    Snd.bedStart();
+  }
+
+  function renderQ() {
+    G.q = G.qs[G.rung];
+    G.locked = false; G.picked = -1;
+    // options: shuffle, keep track of the right one
+    var idx = G.q.o.map(function (t, i) { return i; });
+    idx = shuffle(idx);
+    G.opts = idx.map(function (i) { return G.q.o[i]; });
+    G.correctIdx = idx.indexOf(G.q.a);
+
+    // question text
+    var t = G.q.t.replace(/\s+/g, ' ').trim();
+    var html = esc(t)
+      .replace(/\(([^()]{1,40})\)/g, '<span class="hl">($1)</span>')
+      .replace(/\.{4,}/g, '<span class="blk"></span>');
+    $('#qtext').innerHTML = html;
+
+    // answers
+    var btns = document.querySelectorAll('.ans');
+    var long = G.opts.some(function (o) { return o.length > 22; });
+    $('#answers').classList.toggle('one', long);
+    for (var i = 0; i < 4; i++) {
+      var b = btns[i];
+      b.className = 'loz ans' + (long ? ' wide' : '');
+      b.disabled = false;
+      b.querySelector('.atext').textContent = G.opts[i];
+      b.querySelector('.dia b').textContent = String(i + 1);
+    }
+    $('#qtag').textContent = 'سؤال ' + (G.rung + 1) + ' من ' + TOTAL;
+    $('#curPrize').textContent = money(PRIZES[G.rung]);
+    $('#confirmBar').style.display = 'none';
+    hideSheet();
+    buildLadder();
+    startClock();
+  }
+
+  /* ---------- clock ---------- */
+  function startClock() {
+    stopClock();
+    G.left = SECONDS; G.lastTick = -1;
+    G.endsAt = Date.now() + SECONDS * 1000;
+    paintClock(SECONDS);
+    G.timer = setInterval(tickClock, 100);
+  }
+  function stopClock() { if (G.timer) { clearInterval(G.timer); G.timer = null; } }
+  function paintClock(left) {
+    var C = 2 * Math.PI * 20;
+    var frac = Math.max(0, left) / SECONDS;
+    $('#clockArc').setAttribute('stroke-dashoffset', (C * (1 - frac)).toFixed(1));
+    $('#clockArc').setAttribute('stroke', left <= 15 ? '#ff5a45' : '#9cc2ff');
+    $('#clockNum').textContent = Math.ceil(left);
+    $('#clock').classList.toggle('warn', left <= 15);
+  }
+  function tickClock() {
+    if (G.locked || G.over) return;
+    var left = (G.endsAt - Date.now()) / 1000;
+    paintClock(left);
+    var s = Math.ceil(left);
+    if (s !== G.lastTick && s > 0) {
+      G.lastTick = s;
+      if (s <= 15) { Snd.tick(); if (s <= 10 && s % 2 === 0) Snd.heartbeat(); }
+      if (s === 15) Snd.bedTense(0.55);
+      if (s === 8) Snd.bedTense(0.9);
+    }
+    if (left <= 0) { stopClock(); timeUp(); }
+  }
+
+  /* ---------- answering ---------- */
+  function pick(i) {
+    if (G.locked || G.over) return;
+    var b = document.querySelectorAll('.ans')[i];
+    if (!b || b.disabled) return;
+    document.querySelectorAll('.ans').forEach(function (x) { x.classList.remove('sel'); });
+    b.classList.add('sel');
+    G.picked = i;
+    Snd.select();
+    var bar = $('#confirmBar');
+    bar.style.display = 'block';
+    bar.classList.add('fadein');
+  }
+
+  function confirmAnswer() {
+    if (G.locked || G.over || G.picked < 0) return;
+    G.locked = true;
+    $('#confirmBar').style.display = 'none';
+    stopClock();
+    Snd.bedStop(0.15);
+    Snd.drumroll();
+    var b = document.querySelectorAll('.ans')[G.picked];
+    b.classList.add('pulse');
+    setTimeout(function () { reveal(G.picked === G.correctIdx, false); }, 1250);
+  }
+
+  function timeUp() {
+    G.locked = true;
+    reveal(false, true);
+  }
+
+  function reveal(ok, timeout) {
+    stopClock();
+    document.querySelectorAll('.ans').forEach(function (x, i) {
+      x.disabled = true;
+      x.classList.remove('sel', 'pulse');
+      if (i === G.correctIdx) x.classList.add('ok');
+      else if (i === G.picked && !ok) x.classList.add('bad');
+      else if (!ok) x.classList.add('dim');
+    });
+    $('#confirmBar').style.display = 'none';
+    if (ok) { Snd.correct(); showAmount(); } else { Snd.wrong(); hideAmount(); }
+    var v = $('#verdict');
+    v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+    v.textContent = ok ? 'إجابة صح ✓' : (timeout ? 'الوقت خلص ⏱' : 'إجابة غلط ✗');
+    $('#reason').innerHTML = '<b>الإجابة الصح:</b> <bdi dir="ltr">' + esc(G.opts[G.correctIdx]) + '</bdi><br>' + esc(G.q.x);
+    $('#nextBtn').textContent = ok ? (G.rung === TOTAL - 1 ? 'شوف الجايزة' : 'السؤال اللي بعده') : 'شوف النتيجة';
+    if (ok) { sheetT = setTimeout(function () { sheetT = null; openSheet(); }, 1150); } else openSheet();
+  }
+  function showAmount() {
+    var el = $('#amountBar');
+    $('#amountTxt').innerHTML = '<small>ربحت</small>' + money(PRIZES[G.rung]) + ' جنيه';
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }
+  function hideAmount() { $('#amountBar').classList.remove('on'); }
+
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  function next() {
+    hideSheet(); hideAmount();
+    if (G.picked !== G.correctIdx || G.picked < 0) { endGame(false); return; }
+    if (G.rung === TOTAL - 1) { endGame(true); return; }
+    G.rung++;
+    renderQ();
+    Snd.sting();
+    Snd.bedStart();
+  }
+
+  /* ---------- sheet ---------- */
+  var sheetT = null;
+  function openSheet() { if (G.over) return; $('#sheet').classList.add('on'); }
+  function hideSheet() { if (sheetT) { clearTimeout(sheetT); sheetT = null; } $('#sheet').classList.remove('on'); }
+
+  /* ---------- ladder ---------- */
+  function buildLadder() {
+    var h = '';
+    for (var i = TOTAL - 1; i >= 0; i--) {
+      var safe = SAFE.indexOf(i) > -1;
+      var cls = 'rung' + (safe ? ' safe' : '') + (i === G.rung ? ' cur' : '') + (i < G.rung ? ' past' : '');
+      h += '<div class="' + cls + '"><span class="amtwrap"><span class="amt">' +
+        money(PRIZES[i]) + '</span>' + (safe ? '<span class="tag">أمان</span>' : '') +
+        '</span><span class="n">' + (i + 1) + '</span></div>';
+    }
+    $('#ladderRows').innerHTML = h;
+    var used = { p: $('#llPhone').disabled, a: $('#llAud').disabled, f: $('#ll5050').disabled };
+    var icons = [
+      ['p', '<path d="M6.6 3.2h3l1.2 3-1.8 1.2a10 10 0 0 0 4.6 4.6l1.2-1.8 3 1.2v3a1.6 1.6 0 0 1-1.8 1.6C10.6 15.6 5.4 10.4 5 4.9A1.6 1.6 0 0 1 6.6 3.2z"/>'],
+      ['a', '<circle cx="9" cy="6" r="2.6"/><path d="M3.6 15.2c0-2.6 2.4-4.2 5.4-4.2s5.4 1.6 5.4 4.2"/>'],
+      ['f', '<text x="9" y="12.4" text-anchor="middle" font-size="7.2" font-family="Barlow Condensed, sans-serif" fill="currentColor" stroke="none">50:50</text>']
+    ];
+    $('#llRow').innerHTML = icons.map(function (x) {
+      return '<span class="lli' + (used[x[0]] ? ' used' : '') + '"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + x[1] + '</svg></span>';
+    }).join('');
+  }
+
+  /* ---------- lifelines ---------- */
+  function use5050() {
+    if (G.used.a || G.locked || G.over) return;
+    G.used.a = true; markUsed('ll5050'); Snd.whoosh();
+    var wrong = [0, 1, 2, 3].filter(function (i) { return i !== G.correctIdx && i !== G.picked; });
+    wrong = shuffle(wrong).slice(0, 2);
+    var btns = document.querySelectorAll('.ans');
+    wrong.forEach(function (i) { btns[i].classList.add('dim'); btns[i].disabled = true; });
+    if (wrong.indexOf(G.picked) > -1) { G.picked = -1; $('#confirmBar').style.display = 'none'; }
+  }
+  function useAudience() {
+    if (G.used.b || G.locked || G.over) return;
+    G.used.b = true; markUsed('llAud'); Snd.crowd();
+    var top = 42 + Math.random() * 26;
+    var rest = 100 - top, w = [0.45 + Math.random() * 0.3, 0.2, 0.15];
+    var others = [0, 1, 2, 3].filter(function (i) { return i !== G.correctIdx; });
+    var raw = others.map(function () { return 0.2 + Math.random(); });
+    var sum = raw.reduce(function (a, b) { return a + b; }, 0);
+    var pct = []; others.forEach(function (o, k) { pct[o] = Math.round(rest * raw[k] / sum); });
+    pct[G.correctIdx] = 100 - others.reduce(function (a, o) { return a + pct[o]; }, 0);
+    var h = '';
+    for (var i = 0; i < 4; i++) {
+      h += '<div class="col"><span class="pct">' + pct[i] + '%</span><div class="fill' + (i === G.correctIdx ? ' top' : '') +
+        '" style="height:4px" data-h="' + Math.max(4, pct[i]) + '"></div><span class="lt">' + 'ABCD'[i] + '</span></div>';
+    }
+    $('#audBar').innerHTML = h;
+    $('#aud').classList.add('on');
+    setTimeout(function () {
+      document.querySelectorAll('#audBar .fill').forEach(function (f) { f.style.height = f.dataset.h + '%'; });
+    }, 60);
+  }
+  function usePhone() {
+    if (G.used.c || G.locked || G.over) return;
+    G.used.c = true; markUsed('llPhone'); Snd.ring();
+    var right = G.opts[G.correctIdx];
+    var sure = Math.random() < 0.78;
+    var pickIdx = sure ? G.correctIdx : [0, 1, 2, 3].filter(function (i) { return i !== G.correctIdx; })[Math.floor(Math.random() * 3)];
+    var who = ['محمود', 'سارة', 'أحمد', 'نور', 'كريم', 'ياسمين'][Math.floor(Math.random() * 6)];
+    $('#friendWho').textContent = who + ' على التليفون';
+    $('#friendMsg').innerHTML = (sure
+      ? 'أهلاً! السؤال ده سهل… أنا شبه متأكد إن الإجابة الصح هي:'
+      : 'ممم… أنا مش متأكد خالص، بس أظنها:') +
+      '<div class="ansline">' + 'ABCD'[pickIdx] + ' — ' + esc(G.opts[pickIdx]) + '</div>' +
+      '<div style="margin-top:8px">' + (sure ? 'بس راجع السؤال كويس قبل ما تأكد.' : 'متعتمدش عليّا ١٠٠٪، فكّر بنفسك.') + '</div>';
+    $('#friend').classList.add('on');
+  }
+  function markUsed(id) { var el = $('#' + id); el.classList.add('used'); el.disabled = true; }
+
+  /* ---------- end ---------- */
+  function endGame(won) {
+    G.over = true; stopClock(); Snd.bedStop(0.3); hideSheet(); hideAmount();
+    var rungDone = won ? TOTAL : G.rung;         // how many were answered right
+    var amount = won ? PRIZES[TOTAL - 1] : (rungDone >= 10 ? PRIZES[9] : rungDone >= 5 ? PRIZES[4] : 0);
+    $('#chqAmt').textContent = money(amount);
+    $('#chqWords').textContent = words(amount);
+    $('#chqWho').textContent = won ? 'بطل اللعبة' : (amount > 0 ? 'صاحب الجائزة' : 'المتسابق');
+    var line = won
+      ? 'جاوبت ال' + arNum(TOTAL) + ' سؤال كلهم صح — <b>مليون جنيه</b>!'
+      : amount > 0
+        ? 'وصلت للسؤال ' + arNum(Math.min(TOTAL, rungDone + 1)) + ' من ' + arNum(TOTAL) + ' · الجائزة المضمونة <b>' + money(amount) + ' جنيه</b>'
+        : 'وصلت للسؤال ' + arNum(Math.min(TOTAL, rungDone + 1)) + ' من ' + arNum(TOTAL) + ' · <b>مكسبتش حاجة المرة دي</b>';
+    $('#endRes').innerHTML = line + '<br><span style="font-size:11.5px;color:#93aacb">Mr. Mohammed Gamal · أسئلة من نماذج الصف الثالث الإعدادي</span>';
+    show('end');
+    if (won) { Snd.fanfare(); confetti(); } else { Snd.whoosh(); }
+  }
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+  function words(n) {
+    if (n === 1000000) return 'one million Egyptian pounds';
+    if (n === 0) return 'zero pounds';
+    return n.toLocaleString('en-US') + ' Egyptian pounds';
+  }
+
+  /* ---------- confetti ---------- */
+  var confettiRun = 0;
+  function stopConfetti() {
+    confettiRun++;
+    var c = $('#confetti');
+    c.style.display = 'none';
+    c.width = c.width;
+  }
+  function confetti() {
+    var run = ++confettiRun;
+    var c = $('#confetti'), ctx = c.getContext('2d');
+    c.style.display = 'block';
+    c.width = innerWidth; c.height = innerHeight;
+    var ps = [];
+    for (var i = 0; i < 120; i++) {
+      ps.push({ x: Math.random() * c.width, y: -20 - Math.random() * 300, r: 2 + Math.random() * 3,
+        vy: 2 + Math.random() * 3.5, vx: -1 + Math.random() * 2, a: Math.random() * 6,
+        col: ['#f2c94c', '#ffe9a8', '#c8931f', '#ffffff'][i % 4] });
+    }
+    var t = 0;
+    (function loop() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ps.forEach(function (p) {
+        p.y += p.vy; p.x += p.vx; p.a += 0.06;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 1.6, p.r * 2, p.r * 3.2); ctx.restore();
+      });
+      if (run === confettiRun && t < 260) requestAnimationFrame(loop);
+      else if (run === confettiRun) ctx.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+
+  /* ---------- wiring ---------- */
+  $('#playBtn').addEventListener('click', start);
+  $('#againBtn').addEventListener('click', function () { show('game'); start(); });
+  $('#homeBtn').addEventListener('click', function () { stopConfetti(); show('start'); Snd.bedStop(0.2); });
+  document.querySelectorAll('.ans').forEach(function (b) {
+    b.addEventListener('click', function () { pick(+b.dataset.i); });
+  });
+  $('#confirmBtn').addEventListener('click', confirmAnswer);
+  $('#nextBtn').addEventListener('click', next);
+  $('#ll5050').addEventListener('click', use5050);
+  $('#llAud').addEventListener('click', useAudience);
+  $('#llPhone').addEventListener('click', usePhone);
+  $('#audClose').addEventListener('click', function () { $('#aud').classList.remove('on'); });
+  $('#friendClose').addEventListener('click', function () { $('#friend').classList.remove('on'); });
+  $('#ladderBtn').addEventListener('click', function () { buildLadder(); $('#ladder').classList.add('on'); Snd.whoosh(); });
+  $('#ladderClose').addEventListener('click', function () { $('#ladder').classList.remove('on'); });
+  function toggleMute() {
+    var m = Snd.setMuted(!Snd.isMuted());
+    try { localStorage.setItem('mg_mute', m ? '1' : '0'); } catch (e) {}
+    setMuteIcon();
+  }
+  $('#muteBtn').addEventListener('click', toggleMute);
+  $('#muteBtn2').addEventListener('click', toggleMute);
+  try { if (localStorage.getItem('mg_mute') === '1') Snd.setMuted(true); } catch (e) {}
+  setMuteIcon();
+
+  /* test hook (used for screenshots and checks) */
+  window.MG = {
+    state: G, start: start, pick: pick, confirm: confirmAnswer, next: next,
+    lifeline: function (k) { k === 'a' ? use5050() : k === 'b' ? useAudience() : usePhone(); },
+    ladder: function () { buildLadder(); $('#ladder').classList.add('on'); },
+    end: endGame, show: show, render: renderQ
+  };
+})();
+
+;
+
+</script>
+</body>
+</html>
