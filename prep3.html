@@ -1,0 +1,155 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%}</style></head><body>
+<title>من سيربح المليون إنجليزي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="لعبة من سيربح المليون لمراجعة اللغة الإنجليزية للصف الثالث الإعدادي، الترم الأول. خمسة عشر سؤالًا متدرجًا في المفردات والقواعد، مع وسائل مساعدة. A Who Wants to Be a Millionaire style English quiz game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap">
+<style>
+/* single committed look: navy game-show stage, gold prizes. Layout: stage + prize ladder */
+:root{--bg:#07102b;--panel:#111f4d;--line:#3d5396;--gold:#f2c14e;--ink:#f4f6ff;--mute:#a9b4da;--ok:#1f9d63;--bad:#c43d4b;--font:'Tajawal',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% -10%,#203a85,var(--bg) 65%) fixed,var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 28px}
+.wrap{max-width:1080px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+h1{color:var(--gold);font-weight:900;font-size:clamp(2rem,7vw,3.6rem);margin:0 0 8px;text-wrap:balance}
+.center{text-align:center;max-width:560px;margin:7vh auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.center p{margin:0;color:var(--mute);font-size:1.1rem;line-height:1.7}
+input[type=text]{font:inherit;width:100%;max-width:340px;padding:12px;border-radius:30px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:center}
+.main-btn{background:var(--gold);color:#1a1300;border:0;border-radius:30px;padding:12px 34px;font-weight:900;font-size:1.15rem}
+.ghost{background:var(--panel);border:2px solid var(--line);border-radius:30px;padding:8px 16px;font-weight:700}
+.ghost:disabled{opacity:.35;text-decoration:line-through}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.spacer{flex:1}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);margin-bottom:8px}
+.meta b{color:var(--gold)}
+.q{background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.q small{color:var(--mute);font-size:1rem}
+.en{direction:ltr;unicode-bidi:isolate}
+.q .en{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:700;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-top:14px;direction:ltr}
+.opt{background:var(--panel);border:2px solid var(--line);border-radius:40px;padding:14px 18px;text-align:left;font-weight:700;font-size:clamp(1rem,2.2vw,1.3rem);display:flex;gap:10px;min-width:0}
+.opt i{color:var(--gold);font-style:normal}
+.opt:not(:disabled):hover{border-color:var(--gold)}
+.opt.pick{background:#a86f08}
+.opt.ok{background:var(--ok);border-color:#7ff0b8}
+.opt.bad{background:var(--bad);border-color:#ffb0b8}
+.opt.ok i,.opt.bad i,.opt.pick i{color:#fff}
+.opt.gone{visibility:hidden}
+.status{min-height:96px;text-align:center;margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:1.15rem}
+.ladder{list-style:none;margin:0;padding:8px;background:#0b1640;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column-reverse;align-self:start}
+.ladder li{display:flex;justify-content:space-between;padding:4px 10px;border-radius:20px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ladder li.safe{color:#fff;font-weight:900}
+.ladder li.done{color:var(--ok)}
+.ladder li.now{background:var(--gold);color:#1a1300;font-weight:900}
+.count{font-size:2.4rem;font-weight:900;color:var(--gold)}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.ladder{display:none}.opts{grid-template-columns:1fr}}
+
+.hex{position:relative;isolation:isolate;border:0;background:none;--edge:var(--line);--fill:var(--panel)}
+.hex::before,.hex::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%,0 50%);background:var(--edge)}
+.hex::after{inset:2px 3px;background:linear-gradient(var(--fill),color-mix(in srgb,var(--fill) 65%,#000))}
+.q.hex{--edge:var(--gold);padding:24px 34px}
+.opt{padding:14px 30px;border:0;border-radius:0;background:none;align-items:center}
+.opt:not(:disabled):hover,.opt:focus-visible{--edge:var(--gold)}
+.opt:focus-visible{outline:0}
+.opt.pick{background:none;--fill:#b97c0a;--edge:#ffe29a}
+.opt.ok{background:none;--fill:var(--ok);--edge:#a7ffd0;animation:flash .4s 3}
+.opt.bad{background:none;--fill:var(--bad);--edge:#ffc0c6}
+@keyframes flash{50%{filter:brightness(1.8)}}
+.q,.opt{animation:in .45s ease-out}
+.opt.ok{animation:flash .4s 3}
+@keyframes in{from{transform:translateY(10px);filter:brightness(.6)}}
+.logo{width:180px;height:180px;border-radius:50%;border:5px double var(--gold);display:grid;place-content:center;background:radial-gradient(#27449c,#0a1438);box-shadow:0 0 50px #4b6fe0aa;color:var(--gold);font-size:2rem;font-weight:900;line-height:1.1}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ghost[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.teams{display:flex;gap:10px;margin-bottom:12px}
+.team{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:6px 10px;text-align:center;color:var(--mute);overflow-wrap:anywhere}
+.team.turn{border-color:var(--gold);color:#fff;background:var(--panel)}
+.rule{background:#0b1640;border:1px solid var(--line);border-radius:12px;padding:8px 16px;max-width:100%}
+.conf{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(min-width:1500px){.wrap{max-width:1400px;zoom:1.15}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.conf{display:none}}
+</style>
+<div class="wrap" dir="rtl" lang="ar" id="app"></div>
+<script>
+// [question, correct, wrong, wrong, wrong] ; 15 levels x 4 ; the game picks one per level
+const BANK=[
+[["Reading books is ____ because it helps you gain knowledge.","useful","dangerous","boring","brave"],["She felt ____ when she passed the exam.","happy","curious","weak","disappointed"],["He is very ____. He can't lift the heavy weight.","weak","lazy","smart","active"],["We should show ____ to teachers, parents and everyone in society.","respect","fear","noise","hatred"]],
+[["A journalist needs to be ____ to look for new news.","curious","kind","lazy","indifferent"],["To solve a problem, we should think of better ____.","solutions","screens","cars","food"],["The storm was very ____ and destroyed many houses.","powerful","small","weak","quiet"],["A good ____ inspires people to work together and achieve success.","leader","follower","stranger","tourist"]],
+[["The synonym of \"kind\" is ____.","friendly","cruel","unkind","bad"],["The antonym of \"interesting\" is ____.","boring","enjoyable","exciting","wonderful"],["The opposite of \"complex\" is ____.","simple","complicated","mistake","real"],["\"Confused\" gives the same meaning as ____.","puzzled","fixed","mixed","confident"]],
+[["We add the prefix ____ to give the opposite of \"patient\".","im-","in-","il-","un-"],["To turn \"careful\" into an adverb, we add the suffix ____.","-ly","-ing","-ion","-ness"],["We add the suffix ____ to \"beauty\" to make an adjective.","-ful","-ion","-ly","-al"],["The prefix ____ is added to \"understanding\" to give its opposite.","mis-","il-","un-","dis-"]],
+[["____ is the ability to understand and share someone else's feelings.","Empathy","Creation","Hesitation","Evil"],["____ means bravery to do something new or scary.","Courage","Ambition","Symbol","Honesty"],["To ____ is to invent or think of an idea or plan.","come up with","balance","blame","quit"],["To ____ is to find a solution to a problem.","resolve","hide","forget","sell"]],
+[["You should ____ (obeyed) your teachers.","obey","obeyed","obeys","obeying"],["Never ____ (comes) late for school.","come","comes","came","coming"],["Don't ____ (gave) up easily.","give","gave","gives","given"],["Please, ____ (to close) the window.","close","to close","closes","closing"]],
+[["____ (Did) you tidied your room yet?","Have","Did","Are","Do"],["She has ____ (win) the prize for poetry.","won","win","wins","winning"],["My mother ____ (said) me to buy bread.","told","said","says","say"],["I expect that Walid ____ (win) the match.","will win","won","has won","winning"]],
+[["We ____ (live) in this city since 2017.","have lived","lived","are living","will live"],["Malak told me that she ____ (can) help me with my homework.","could","can","can to","could to"],["He said his mother ____ (were) cooking then.","was","were","is","be"],["He should ____ (done) his tasks.","do","does","did","done"]],
+[["The exam papers will ____ (check) by the teacher.","be checked","check","checked","be checking"],["I ____ (not see) the movie yet.","haven't seen","didn't saw","hasn't seen","don't seen"],["She has ____ (ever) visited Aswan.","never","ever","yet","ago"],["In the future, driverless cars ____ (use).","will be used","will use","will used","are use"]],
+[["If she had studied harder, she ____ (pass) the exam.","would have passed","would pass","will pass","had passed"],["If he ____ (revise) well, he would have got high marks.","had revised","revised","would revise","has revised"],["If he ____ (be) ill, he would have gone to school.","hadn't been","wasn't","isn't","wouldn't be"],["If he had driven carefully, he ____ (avoid) the accident.","would have avoided","would avoid","will avoid","had avoided"]],
+[["I advise you to sleep early. (should)","You should sleep early.","You should to sleep early.","You should sleeping early.","You shouldn't sleep early."],["I advise you not to waste your time. (Don't)","Don't waste your time.","Don't to waste your time.","Don't wasting your time.","Don't wasted your time."],["It was raining. We went outside. (Although)","Although it was raining, we went outside.","Although it was raining, but we went outside.","Although it was raining, so we went outside.","Although raining it was, we didn't go outside."],["It's prohibited to lie about your identity online. (mustn't)","You mustn't lie about your identity online.","You mustn't to lie about your identity online.","You mustn't lying about your identity online.","You must lie about your identity online."]],
+[["Shady will wash the car. (by)","The car will be washed by Shady.","The car will washed by Shady.","The car will be washing by Shady.","Shady will be washed by the car."],["They will sell the house next week. (be)","The house will be sold next week.","The house will be sell next week.","The house will sold next week.","The house will be selling next week."],["My mother will cook lunch. (Lunch)","Lunch will be cooked by my mother.","Lunch will cook by my mother.","Lunch will be cook by my mother.","Lunch would have cooked by my mother."],["We will use driverless cars in the future. (be)","Driverless cars will be used in the future.","Driverless cars will be use in the future.","Driverless cars will used in the future.","Driverless cars are be used in the future."]],
+[["She arrived a short time ago. (just)","She has just arrived.","She has just arrive.","She just has been arrive.","She have just arrived."],["He did the tasks a moment ago. (just)","He has just done the tasks.","He has just did the tasks.","He have just done the tasks.","He has just do the tasks."],["It's necessary to respect your teachers. (must)","You must respect your teachers.","You must to respect your teachers.","You must respecting your teachers.","You mustn't respect your teachers."],["The secretary finished the report one minute ago. (just)","The secretary has just finished the report.","The secretary has just finish the report.","The secretary have just finished the report.","The secretary was just finish the report."]],
+[["Omar said, \"I played football yesterday.\" (Omar said that…)","Omar said that he had played football the day before.","Omar said that he has played football yesterday.","Omar said that I had played football the day before.","Omar said that he plays football the day before."],["\"I will go to the library tomorrow,\" Mona said to me. (told)","Mona told me that she would go to the library the following day.","Mona told to me that she would go to the library the following day.","Mona told me that I will go to the library tomorrow.","Mona told me that she will went to the library the following day."],["Ayman said to Hamza, \"I will give you the money you need.\" (told)","Ayman told Hamza that he would give him the money he needed.","Ayman told Hamza that I would give you the money you need.","Ayman told to Hamza that he would give him the money he needed.","Ayman told Hamza that he will gave him the money he needed."],["My friend said, \"We are going to the park.\" (that)","My friend said that they were going to the park.","My friend said that we are go to the park.","My friend said that they was going to the park.","My friend said that they were go to the park."]],
+[["Salma was late so her mother was angry. (If)","If Salma hadn't been late, her mother wouldn't have been angry.","If Salma had been late, her mother wouldn't have been angry.","If Salma wasn't late, her mother wouldn't have been angry.","If Salma hadn't been late, her mother wouldn't had been angry."],["Huda didn't phone me so I didn't go out. (If)","If Huda had phoned me, I would have gone out.","If Huda had phoned me, I would have went out.","If Huda would phone me, I had gone out.","If Huda hadn't phoned me, I would have gone out."],["We didn't bring the map, so we got lost. (If)","If we had brought the map, we wouldn't have got lost.","If we brought the map, we wouldn't have got lost.","If we had brought the map, we wouldn't had got lost.","If we hadn't brought the map, we wouldn't have got lost."],["He didn't win the match because he didn't train hard. (If)","If he had trained hard, he would have won the match.","If he trained hard, he would have won the match.","If he had trained hard, he would have win the match.","If he hadn't trained hard, he would have won the match."]]
+];
+const RULES=[["useful = مفيد، لأن القراءة بتزود المعرفة.", "happy = سعيد، شعور طبيعي بعد النجاح.", "weak = ضعيف، لأنه مش قادر يرفع الوزن.", "show respect = يُظهر الاحترام."], ["curious = فضولي، محب للمعرفة.", "solutions = حلول. المشكلة محتاجة حل.", "powerful = قوي. العاصفة دمرت بيوت.", "leader = قائد، بيلهم الناس."], ["synonym = مرادف. kind = friendly", "antonym = عكس. interesting × boring", "opposite = عكس. complex × simple", "confused = puzzled = متحير"], ["patient × impatient (قبل حرف p غالبًا im-)", "carefully = careful + ly (الحال من الصفة)", "beauty → beautiful (صفة)", "understanding × misunderstanding"], ["empathy = التعاطف ومشاركة المشاعر.", "courage = الشجاعة.", "come up with = يبتكر أو يفكر في فكرة.", "resolve = يحل مشكلة."], ["should + المصدر", "Never + المصدر (أمر منفي)", "Don't + المصدر", "Please + المصدر (طلب مهذب)"], ["Have you + p.p … yet (سؤال المضارع التام)", "has + p.p : win → won", "said بدون مفعول، told + مفعول : told me", "I expect + will + المصدر (توقع)"], ["since + بداية المدة → المضارع التام", "في الكلام المنقول: can → could", "في الكلام المنقول: is → was", "should + المصدر : do"], ["المبني للمجهول: will + be + p.p", "yet مع المضارع التام المنفي: haven't + p.p", "has never + p.p = لم يفعل أبدًا", "مبني للمجهول في المستقبل: will be + p.p"], ["If الثالثة: had + p.p ، would have + p.p", "If الثالثة: had + p.p ، would have + p.p", "If الثالثة المنفية: hadn't + p.p", "If الثالثة: had + p.p ، would have + p.p"], ["I advise you to = You should + المصدر", "advise not to = Don't + المصدر", "Although + جملة ، جملة (من غير but أو so)", "It's prohibited = mustn't + المصدر"], ["المجهول: المفعول + will be + p.p + by", "المجهول: will be + p.p", "المجهول: will be + p.p + by", "المجهول: will be + p.p"], ["a short time ago = just مع has + p.p", "a moment ago = has just + p.p", "It's necessary = must + المصدر", "one minute ago = has just + p.p"], ["said that: past تبقى past perfect ، yesterday تبقى the day before", "told me that: will تبقى would ، tomorrow تبقى the following day", "told + مفعول: will تبقى would ، need تبقى needed", "said that: are going تبقى were going"], ["إثبات عكس الواقع: hadn't + p.p ، wouldn't have + p.p", "If I had + p.p ، I would have + p.p", "If الثالثة: had brought ، wouldn't have got", "If الثالثة: had trained ، would have won"]];
+const PRIZES=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+const L="ABCD", app=document.getElementById('app');
+let name='',level=0,cur,opts,locked,used,timer,sound=true,ac,teams=[],turn=0,two=false,names=['',''],music;
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function tone(fs,d=.14){if(!sound)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.6)})}catch(e){}}
+function hush(){clearInterval(music)}
+function suspense(){hush();let n=0;music=setInterval(()=>{tone([level<5?98:level<10?110:123],.22);if(++n%2==0)tone([65],.18)},level<10?900:600)}
+function party(){for(let i=0;i<120;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 85% 60%);animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()}s`;document.body.append(d);setTimeout(()=>d.remove(),5500)}}
+function start(){clearInterval(timer);hush();
+app.innerHTML=`<div class="center"><div class="logo">من سيربح<br>المليون</div><h1>English Challenge</h1><p>إنجليزي تالتة إعدادي · الترم الأول<br>مع مستر محمد جمال</p><div class="modes"><button class="ghost" id="m1" aria-pressed="${!two}">لاعب واحد</button><button class="ghost" id="m2" aria-pressed="${two}">فريقين</button></div><input type="text" id="n0" value="${esc(names[0])}" aria-label="الاسم الأول"><input type="text" id="n1" value="${esc(names[1])}" placeholder="اسم الفريق التاني" aria-label="اسم الفريق التاني"><button class="main-btn" id="go">ابدأ اللعب</button><p>15 سؤال · 3 وسائل مساعدة · محطات أمان عند 5 و10</p></div>`;
+const $=id=>document.getElementById(id);
+const mode=t=>{two=t;$('n1').hidden=!t;$('n0').placeholder=t?'اسم الفريق الأول':'اسم الطالب';$('m1').setAttribute('aria-pressed',!t);$('m2').setAttribute('aria-pressed',t)};
+mode(two);$('m1').onclick=()=>mode(false);$('m2').onclick=()=>mode(true);
+$('go').onclick=()=>{names=[$('n0').value.trim(),$('n1').value.trim()];
+const picks=BANK.map(p=>shuffle([0,1,2,3]));
+teams=(two?[0,1]:[0]).map(t=>({name:names[t]||(two?['الفريق الأول','الفريق التاني'][t]:''),level:0,used:{},set:picks.map(p=>p[t]),out:false,money:0}));
+turn=0;load();tone([392,523,659,784],.12);show()};}
+function load(){const t=teams[turn];name=t.name;level=t.level;used=t.used;cur=BANK.map((p,i)=>p[t.set[i]]);}
+function next(){teams[turn].level=level;const other=teams.length>1?1-turn:turn;if(!teams[other].out)turn=other;else if(teams[turn].out)return finish();load();show();}
+function leave(money,title){const t=teams[turn];t.out=true;t.money=money;t.title=title;if(teams.every(x=>x.out))finish();else next();}
+function finish(){clearInterval(timer);hush();const best=Math.max(...teams.map(t=>t.money)),win=teams.filter(t=>t.money===best);
+const title=teams.length==1?teams[0].title:win.length>1?'تعادل!':'الفايز: '+esc(win[0].name);
+app.innerHTML=`<div class="center"><div class="logo">${best===PRIZES[14]?'مليون':'النتيجة'}</div><h1>${title}</h1>${teams.map(t=>`<p>${esc(t.name)} <b style="color:var(--gold);font-size:1.8rem">${fmt(t.money)} جنيه</b></p>`).join('')}<button class="main-btn" id="again">العب تاني بأسئلة جديدة</button></div>`;
+if(best>0){party();tone([523,659,784,1047,784,1047],.15)}document.getElementById('again').onclick=start;}
+function show(){clearInterval(timer);hush();locked=false;const q=cur[level];opts=shuffle(q.slice(1));
+const kind=level<5?'اختر الإجابة الصحيحة':level<10?'اختر التصحيح الصحيح للكلمة بين القوسين':'اختر إعادة الكتابة الصحيحة';
+app.innerHTML=`${teams.length>1?`<div class="teams">${teams.map((t,i)=>`<div class="team ${i==turn?'turn':''}">${esc(t.name)}<br>${t.out?'خرج بـ '+fmt(t.money):'السؤال '+(t.level+1)}</div>`).join('')}</div>`:''}<div class="bar"><button class="ghost" id="half" ${used.half?'disabled':''}>50 : 50</button><button class="ghost" id="class" ${used.class?'disabled':''}>رأي الفصل</button><button class="ghost" id="friend" ${used.friend?'disabled':''}>اتصال بصديق</button><span class="spacer"></span><button class="ghost" id="snd">${sound?'الصوت: شغال':'الصوت: مقفول'}</button><button class="ghost" id="full">ملء الشاشة</button><button class="ghost" id="quit">انسحاب</button></div>
+<div class="game"><div><div class="meta"><span>${esc(name)} ${name?'·':''} السؤال ${level+1} من 15</span><span>على <b>${fmt(PRIZES[level])}</b> جنيه</span></div>
+<div class="q hex"><small>${kind}</small><div class="en" lang="en">${esc(q[0])}</div></div>
+<div class="opts">${opts.map((o,i)=>`<button class="opt hex" data-i="${i}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+<div class="status" id="st" aria-live="polite"></div></div>
+<ol class="ladder">${PRIZES.map((p,i)=>`<li class="${i==level?'now':i<level?'done':(i==4||i==9||i==14)?'safe':''}"><span>${i+1}</span><span>${fmt(p)}</span></li>`).join('')}</ol></div>`;
+suspense();
+const f=document.getElementById('full');f.onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch(()=>{})};
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+const $=id=>document.getElementById(id);
+$('half').onclick=()=>{if(locked)return;used.half=1;$('half').disabled=true;shuffle([0,1,2,3].filter(i=>opts[i]!==q[1])).slice(0,2).forEach(i=>{const b=app.querySelectorAll('.opt')[i];b.classList.add('gone');b.disabled=true})};
+$('class').onclick=()=>help('class',20,'ارفعوا إيديكم: مين مع A ومين مع B أو C أو D؟');
+$('friend').onclick=()=>help('friend',30,'اختار زميل واسأله. الوقت بيعد!');
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'الصوت: شغال':'الصوت: مقفول'};
+$('quit').onclick=()=>{if(locked)return;const b=$('quit');if(b.dataset.sure){leave(level?PRIZES[level-1]:0,'انسحبت بذكاء')}else{b.dataset.sure=1;b.textContent='اضغط تاني للتأكيد'}};}
+function help(k,s,msg){if(locked||used[k])return;used[k]=1;document.getElementById(k).disabled=true;clearInterval(timer);const st=document.getElementById('st');st.innerHTML=`<span>${msg}</span><span class="count" id="c">${s}</span>`;
+timer=setInterval(()=>{tone([880],.05);const c=document.getElementById('c');if(!c)return clearInterval(timer);c.textContent=--s;if(s<=0){clearInterval(timer);tone([300,300]);st.textContent='الوقت خلص، اختار إجابتك'}},1000)}
+function choose(i){if(locked)return;const btns=app.querySelectorAll('.opt'),st=document.getElementById('st');
+locked=true;clearInterval(timer);btns[i].classList.add('pick');st.innerHTML='<span>إجابتك النهائية؟</span><div><button class="main-btn" id="yes">أيوه، نهائية</button> <button class="ghost" id="no">لأ، هفكر</button></div>';
+document.getElementById('no').onclick=()=>{btns[i].classList.remove('pick');st.textContent='';locked=false};
+document.getElementById('yes').onclick=()=>{hush();btns.forEach(b=>b.disabled=true);st.textContent='…';tone([220,233,220,233],.25);setTimeout(()=>reveal(i),1400)};}
+function reveal(i){const btns=app.querySelectorAll('.opt'),st=document.getElementById('st'),right=opts.indexOf(cur[level][1]),win=i===right;
+btns[right].classList.add('ok');btns[right].classList.remove('gone');if(!win)btns[i].classList.add('bad');
+tone(win?[523,659,784,1047]:[300,220,150],win?.12:.25);
+const last=level===14, safe=level>=10?PRIZES[9]:level>=5?PRIZES[4]:0, rule=RULES[level][teams[turn].set[level]];
+if(win&&(level===4||level===9||last))party();
+st.innerHTML=`<span>${win?(last?'مبروك! كسبت المليون':'إجابة صحيحة! برافو'):'إجابة خاطئة. الصح هو '+L[right]}</span><span class="rule" dir="auto">${esc(rule)}</span><button class="main-btn" id="nx">${teams.length>1?'الدور اللي بعده':win&&!last?'السؤال التالي':'النتيجة'}</button>`;
+document.getElementById('nx').onclick=()=>{if(!win)leave(safe,'حظ أوفر المرة الجاية');else if(last)leave(PRIZES[14],'مبروك! كسبت المليون');else{level++;next()}};}
+document.addEventListener('keydown',e=>{const i=['1','2','3','4'].indexOf(e.key),b=app.querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()});
+start();
+</script>
+</body></html>
